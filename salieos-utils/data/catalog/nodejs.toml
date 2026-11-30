@@ -1,0 +1,7 @@
+id = "nodejs"
+title = "Node.js"
+summary = "JavaScript runtime and npm"
+group = "Programming"
+
+[packages]
+fedora = "nodejs"

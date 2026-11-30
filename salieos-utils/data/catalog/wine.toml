@@ -1,0 +1,7 @@
+id = "wine"
+title = "Wine"
+summary = "Run Windows games and apps without Windows"
+group = "Gaming"
+
+[packages]
+fedora = "wine"

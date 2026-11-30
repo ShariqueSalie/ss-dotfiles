@@ -33,17 +33,13 @@ printf '=== PACKAGE UPDATES ===\n'
 if command -v dnf >/dev/null 2>&1; then
     timeout 90 dnf check-update 2>&1 | tail -n 12
     echo "versionlocked packages: $(dnf versionlock list 2>/dev/null | grep -c 'Package name:')"
-elif command -v apt-get >/dev/null 2>&1; then
-    apt list --upgradable 2>/dev/null | head -n 20
-elif command -v pacman >/dev/null 2>&1; then
-    checkupdates 2>/dev/null | head -n 20 || echo '(checkupdates not installed)'
 else
-    echo '(no supported package manager found)'
+    echo '(dnf not found)'
 fi
 
 line
 printf '=== PACKAGE MANAGER LOCKS ===\n'
-ps -eo pid,cmd 2>/dev/null | grep -iE 'dnf|yum|packagekit|apt|dpkg|pacman' | grep -v grep || echo '(none)'
+ps -eo pid,cmd 2>/dev/null | grep -iE 'dnf|yum|packagekit' | grep -v grep || echo '(none)'
 
 line
 printf '=== UPDATE CENTER ===\n'

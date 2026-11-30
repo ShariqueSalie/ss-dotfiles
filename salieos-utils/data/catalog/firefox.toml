@@ -1,0 +1,8 @@
+id = "firefox"
+title = "Firefox"
+summary = "Default web browser on Fedora ss-dotfiles"
+group = "Internet"
+flatpak = "org.mozilla.firefox"
+
+[packages]
+fedora = "firefox"

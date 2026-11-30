@@ -1,0 +1,8 @@
+id = "steam"
+title = "Steam"
+summary = "Valve games and built-in Proton"
+group = "Gaming"
+flatpak = "com.valvesoftware.Steam"
+
+[packages]
+fedora = "steam"

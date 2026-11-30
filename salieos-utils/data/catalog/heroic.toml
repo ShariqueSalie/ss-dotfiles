@@ -1,0 +1,5 @@
+id = "heroic"
+title = "Heroic Games Launcher"
+summary = "GOG, Epic and Amazon Games launcher"
+group = "Gaming"
+flatpak = "com.heroicgameslauncher.hgl"

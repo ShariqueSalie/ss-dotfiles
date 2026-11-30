@@ -1,0 +1,7 @@
+id = "nvidia-open"
+title = "NVIDIA open kernel module"
+summary = "Same Fedora driver package used by ss-arch (akmod-nvidia)"
+group = "Drivers"
+
+[packages]
+fedora = "akmod-nvidia"

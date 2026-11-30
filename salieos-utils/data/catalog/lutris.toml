@@ -1,0 +1,8 @@
+id = "lutris"
+title = "Lutris"
+summary = "Game launcher for Steam, Wine and GOG"
+group = "Gaming"
+flatpak = "net.lutris.Lutris"
+
+[packages]
+fedora = "lutris"

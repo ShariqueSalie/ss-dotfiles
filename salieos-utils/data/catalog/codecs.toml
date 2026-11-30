@@ -1,0 +1,7 @@
+id = "codecs"
+title = "Multimedia codecs"
+summary = "Extra codecs for game video and streaming"
+group = "Gaming"
+
+[packages]
+fedora = "gstreamer1-plugins-ugly"

@@ -1,0 +1,7 @@
+id = "mangohud"
+title = "MangoHud"
+summary = "In-game performance overlay"
+group = "Gaming"
+
+[packages]
+fedora = "mangohud"

@@ -1,0 +1,7 @@
+id = "kitty"
+title = "Kitty"
+summary = "GPU-accelerated terminal used by the SAL1E desktop"
+group = "Programming"
+
+[packages]
+fedora = "kitty"

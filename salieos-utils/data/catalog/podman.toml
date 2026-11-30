@@ -1,0 +1,7 @@
+id = "podman"
+title = "Podman"
+summary = "Rootless containers and local development"
+group = "Programming"
+
+[packages]
+fedora = "podman"

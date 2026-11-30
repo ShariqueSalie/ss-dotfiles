@@ -1,0 +1,7 @@
+id = "python"
+title = "Python development"
+summary = "Interpreter, pip and headers"
+group = "Programming"
+
+[packages]
+fedora = "python3"

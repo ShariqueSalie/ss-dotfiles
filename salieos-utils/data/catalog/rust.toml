@@ -1,0 +1,7 @@
+id = "rust"
+title = "Rust"
+summary = "rustc and cargo toolchain"
+group = "Programming"
+
+[packages]
+fedora = "cargo"

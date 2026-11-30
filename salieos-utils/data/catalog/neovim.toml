@@ -1,0 +1,7 @@
+id = "neovim"
+title = "Neovim"
+summary = "SAL1E editor configuration and terminal editing"
+group = "Programming"
+
+[packages]
+fedora = "neovim"

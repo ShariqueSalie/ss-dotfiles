@@ -1,0 +1,7 @@
+id = "cmake"
+title = "CMake toolchain"
+summary = "Compiler, CMake, Ninja and pkg-config"
+group = "Programming"
+
+[packages]
+fedora = "cmake"

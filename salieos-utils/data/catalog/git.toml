@@ -1,0 +1,7 @@
+id = "git"
+title = "Git"
+summary = "Version control and dotfiles sync"
+group = "Programming"
+
+[packages]
+fedora = "git"

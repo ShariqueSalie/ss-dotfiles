@@ -1,0 +1,7 @@
+id = "golang"
+title = "Go"
+summary = "Go compiler and tools"
+group = "Programming"
+
+[packages]
+fedora = "golang"

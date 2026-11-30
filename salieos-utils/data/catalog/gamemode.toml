@@ -1,0 +1,7 @@
+id = "gamemode"
+title = "GameMode"
+summary = "CPU and system tuning for games"
+group = "Gaming"
+
+[packages]
+fedora = "gamemode"

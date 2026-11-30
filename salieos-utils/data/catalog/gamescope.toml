@@ -1,0 +1,7 @@
+id = "gamescope"
+title = "Gamescope"
+summary = "Nested Wayland compositor for games"
+group = "Gaming"
+
+[packages]
+fedora = "gamescope"

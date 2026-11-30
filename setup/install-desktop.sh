@@ -12,10 +12,12 @@
 #   curl -fsSL https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles/main/setup/install-desktop.sh | bash
 #
 # Options:
-#   --no-greeter   keep the existing login screen (no LightDM install)
-#   --no-gaming    skip the Fedora gaming packages
+#   --no-greeter       keep the existing login screen (no LightDM install)
+#   --no-gaming        skip the Fedora gaming packages
+#   --no-programming   skip the Fedora programming toolchain
+#   --no-power         skip the Fedora power manager setup
 #   --enable-fedora-gaming-repos
-#                  approve RPM Fusion nonfree + the Gamescope COPR without asking
+#                      approve RPM Fusion nonfree + the Gamescope COPR without asking
 #
 # Environment:
 #   MANIFEST_URL   manifest to install (default: this fork's rolling manifest)
@@ -27,8 +29,12 @@ MANIFEST_URL="${MANIFEST_URL:-https://raw.githubusercontent.com/ShariqueSalie/ss
 INSTALLER_URL="https://github.com/mylinuxforwork/ml4w-dotfiles-installer.git"
 INSTALLER_TAG="${INSTALLER_TAG:-0.3.1}"
 GAMING_URL="${GAMING_URL:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles/main/setup/install-gaming.sh}"
+PROGRAMMING_URL="${PROGRAMMING_URL:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles/main/setup/install-programming.sh}"
+POWER_URL="${POWER_URL:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles/main/setup/install-power.sh}"
 
 INSTALL_GAMING=true
+INSTALL_PROGRAMMING=true
+INSTALL_POWER=true
 GAMING_REPOS=false
 
 say() { printf '\033[1;34m[dotfiles]\033[0m %s\n' "$*"; }
@@ -45,6 +51,8 @@ Usage: install-desktop.sh [options]
 Options:
   --no-greeter                  keep the existing login screen
   --no-gaming                   skip the Fedora gaming packages
+  --no-programming              skip the Fedora programming toolchain
+  --no-power                    skip the Fedora power manager setup
   --enable-fedora-gaming-repos  approve RPM Fusion nonfree and the
                                 Gamescope COPR without asking
   -h, --help                    show this help
@@ -59,6 +67,8 @@ while (($# > 0)); do
     case "$1" in
         --no-greeter) export ML4W_NO_GREETER=1 ;;
         --no-gaming) INSTALL_GAMING=false ;;
+        --no-programming) INSTALL_PROGRAMMING=false ;;
+        --no-power) INSTALL_POWER=false ;;
         --enable-fedora-gaming-repos) GAMING_REPOS=true ;;
         -h|--help) usage; exit 0 ;;
         *) die "unknown option: $1" ;;
@@ -158,9 +168,9 @@ if [ ! -e "$HOME/.config/ml4w/scripts/ml4w-restart-quickshell" ]; then
     die "the ML4W installer did not install the dotfiles. See the log in ~/.local/state/ml4w-dotfiles-installer/logs"
 fi
 
-# --- Fedora gaming packages (the dwm-s gaming profile) -----------------
+# --- Fedora gaming packages --------------------------------------------
 if $INSTALL_GAMING && [[ -f /etc/fedora-release ]] && [[ "$(uname -m)" == x86_64 ]]; then
-    say "installing Fedora gaming packages (dwm-s profile)"
+    say "installing Fedora gaming packages"
     gaming_args=()
     $GAMING_REPOS && gaming_args+=(--enable-repos)
     curl -fsSL "$GAMING_URL" -o "$TEMP_DIR/install-gaming.sh"
@@ -168,6 +178,22 @@ if $INSTALL_GAMING && [[ -f /etc/fedora-release ]] && [[ "$(uname -m)" == x86_64
         warn "gaming packages were skipped or some were unavailable"
 elif $INSTALL_GAMING; then
     say "gaming packages are Fedora x86_64 only; skipping"
+fi
+
+# --- Fedora programming toolchain --------------------------------------
+if $INSTALL_PROGRAMMING && [[ -f /etc/fedora-release ]]; then
+    say "installing Fedora programming toolchain"
+    curl -fsSL "$PROGRAMMING_URL" -o "$TEMP_DIR/install-programming.sh"
+    bash "$TEMP_DIR/install-programming.sh" ||
+        warn "programming packages were skipped or some were unavailable"
+fi
+
+# --- Fedora power manager ----------------------------------------------
+if $INSTALL_POWER && [[ -f /etc/fedora-release ]]; then
+    say "installing Fedora power manager"
+    curl -fsSL "$POWER_URL" -o "$TEMP_DIR/install-power.sh"
+    bash "$TEMP_DIR/install-power.sh" ||
+        warn "power manager setup was skipped or some packages were unavailable"
 fi
 
 say "done. Log out and back in to start the new desktop."

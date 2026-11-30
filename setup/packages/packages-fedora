@@ -1,3 +1,2 @@
-# Default web browser on Fedora: Brave Origin, installed from the Brave RPM
-# repository that setup/preflight-fedora.sh adds.
-brave-origin
+# Default web browser on Fedora: Firefox from the official Fedora repositories.
+firefox
