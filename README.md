@@ -1,13 +1,10 @@
 # S@LI3 OS - Dotfiles for Hyprland
 
 An advanced configuration of Hyprland for Fedora. This repository is
-Fedora-only: no pacman, AUR, mkinitcpio or Arch installer hooks.
-
+Fedora-only.
 Full featured desktop environment based on the dynamic tiling window manager Hyprland with adaptive material color themes based on the selected wallpaper for all components. Including a comprehensive selection of apps with the ability to customize the configuration to your personal needs.
 
-Firefox is the default browser. Brave Origin and its RPM repository are not
-used. Fedora uses firewalld and SELinux; AppArmor and UFW from SalieOS/Arch are
-not part of this repository.
+Firefox is the default browser. Fedora uses firewalld and SELinux.
 
 ### Desktop install
 
