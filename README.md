@@ -47,7 +47,7 @@ bash setup/install-nvidia.sh --enable-repos
   power scripts and the logind power-key override. SELinux stays enabled.
 
 Salie Utils catalog entries for Gaming and Programming are in
-`salieos-utils/data/catalog/`. Fedora kernel choices match ss-arch in
+`salieos-utils/data/catalog/`. Fedora kernel choices in
 `salieos-utils/data/kernels/fedora.toml`.
 
 
