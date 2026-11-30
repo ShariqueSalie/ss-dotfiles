@@ -13,7 +13,7 @@ PanelWindow {
 
     // --- WAYLAND CONFIGURATION ---
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "ml4w-wallpaper-carousel"
+    WlrLayershell.namespace: "sal1e-wallpaper-carousel"
     WlrLayershell.keyboardFocus: isOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"

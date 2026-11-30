@@ -67,12 +67,12 @@ PanelWindow {
     // --- USER SETTINGS ---
     // One settings file, the usual place for a Linux app's own config:
     //
-    //   ~/.config/ml4w-statusbar/config.json
+    //   ~/.config/sal1e-statusbar/config.json
     //
     // It is created (empty) on first start if it does not exist yet, and is
     // seeded from one of its former locations —
-    // ~/.config/ml4w-statusbar/statusbar.json, then
-    // ~/.config/ml4w/settings/statusbar.json — when one is still around, so an
+    // ~/.config/sal1e-statusbar/statusbar.json, then
+    // ~/.config/sal1e/settings/statusbar.json — when one is still around, so an
     // existing setup keeps its flags.
     //
     // The file is merged over the built-in defaults, so a partial or entirely
@@ -123,7 +123,7 @@ PanelWindow {
     // been created.
     FileView {
         id: settingsFile
-        path: Quickshell.env("HOME") + "/.config/ml4w-statusbar/config.json"
+        path: Quickshell.env("HOME") + "/.config/sal1e-statusbar/config.json"
         blockLoading: true
         printErrors: false
         // `ready` is set last, after the values are in place: it releases the
@@ -143,21 +143,21 @@ PanelWindow {
         }
     }
 
-    // Creates ~/.config/ml4w-statusbar/config.json when it is missing — FileView
+    // Creates ~/.config/sal1e-statusbar/config.json when it is missing — FileView
     // only writes files, it does not create the directory holding them. The
     // file's former locations are migrated when present, so an existing
     // installation keeps its settings: the old name in the same directory is
-    // renamed, the shipped ml4w/settings file is copied (that directory is not
+    // renamed, the shipped sal1e/settings file is copied (that directory is not
     // ours to change). Failing both, an empty document is written for the user
     // to fill in.
     Process {
         id: seedProc
         command: ["bash", "-c",
-            'd="$HOME/.config/ml4w-statusbar"; f="$d/config.json";'
+            'd="$HOME/.config/sal1e-statusbar"; f="$d/config.json";'
             + ' mkdir -p "$d" || exit 1;'
             + ' [ -f "$f" ] && exit 0;'
             + ' [ -f "$d/statusbar.json" ] && exec mv "$d/statusbar.json" "$f";'
-            + ' o="$HOME/.config/ml4w/settings/statusbar.json";'
+            + ' o="$HOME/.config/sal1e/settings/statusbar.json";'
             + ' if [ -f "$o" ]; then cp "$o" "$f";'
             + ' else printf "{\\n}\\n" > "$f"; fi']
         onExited: settingsFile.reload()
@@ -473,7 +473,7 @@ PanelWindow {
             }
         }
     }
-    Component { id: cLogo;       Ml4wLogoModule {} }
+    Component { id: cLogo;       Sal1eLogoModule {} }
     Component { id: cPower;      PowerModule {} }
     Component {
         id: cVolume
@@ -500,7 +500,7 @@ PanelWindow {
     // --- UPDATE CENTER ---
     // The dwm-s Update Center, carried into this bar: one card listing what
     // each provider has pending. The backend script
-    // (~/.config/ml4w/scripts/ml4w-update-center) checks the package manager,
+    // (~/.config/sal1e/scripts/sal1e-update-center) checks the package manager,
     // Flatpak and the dotfiles' GitHub branch. It caches its snapshot, so
     // opening the card repeatedly does not re-run a full scan.
     //
@@ -515,7 +515,7 @@ PanelWindow {
     property string updateCenterError: ""
     property double updateCenterChecked: 0
     readonly property string updateCenterScript:
-        Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-update-center"
+        Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-update-center"
 
     function acceptUpdateCenter(text): void {
         try {
@@ -747,7 +747,7 @@ PanelWindow {
     // The calendar panel's IPC, kept on the same target and with the same
     // function names it had when the calendar was its own window, so the
     // existing callers keep working: the SUPER + CTRL + C keybinding, the
-    // waybar clock's on-click and the ml4w-calendar shell alias.
+    // waybar clock's on-click and the sal1e-calendar shell alias.
     IpcHandler {
         enabled: root.primaryBar
         target: "calendar"
@@ -770,7 +770,7 @@ PanelWindow {
         function alwaysExpand(): void { root.setAlwaysExpanded(true) }
         function autoCollapse(): void { root.setAlwaysExpanded(false) }
         // Persist and apply the autohide mode, toggled from the SidebarApp
-        // switch and from the ml4w-toggle-statusbar-autohide script.
+        // switch and from the sal1e-toggle-statusbar-autohide script.
         function autohideOn(): void { root.setAutohide(true) }
         function autohideOff(): void { root.setAutohide(false) }
         function autohideToggle(): void {
@@ -794,7 +794,7 @@ PanelWindow {
     }
 
     // The Update Center card, and the module that opens it. `refresh` rescans
-    // every provider (the refresh button, ml4w-install-system-updates and
+    // every provider (the refresh button, sal1e-install-system-updates and
     // "qs ipc call updates refresh"); `reset` clears the badge immediately.
     IpcHandler {
         enabled: root.primaryBar

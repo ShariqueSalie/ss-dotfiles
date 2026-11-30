@@ -7,16 +7,14 @@
 curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin
 
 # --------------------------------------------------------------
-# ML4W Settings App
+# Vendored SAL1E helper apps
 # --------------------------------------------------------------
 
-bash <(curl -s https://raw.githubusercontent.com/mylinuxforwork/ml4w-dotfiles-settings/main/setup.sh)
-
-# --------------------------------------------------------------
-# Quickshell Overview
-# --------------------------------------------------------------
-
-bash <(curl -s https://raw.githubusercontent.com/mylinuxforwork/ml4w-quickshell-overview/main/install.sh)
+bash "$repo_path/vendor/sal1e-dotfiles-settings/setup.sh"
+bash "$repo_path/vendor/sal1e-quickshell-overview/install.sh"
+bash "$repo_path/vendor/sal1e-dock/install.sh"
+bash "$repo_path/vendor/sal1e-powermenu/install.sh"
+bash "$repo_path/vendor/sal1e-walker/install.sh"
 
 # --------------------------------------------------------------
 # Hypr App Switcher
@@ -24,24 +22,7 @@ bash <(curl -s https://raw.githubusercontent.com/mylinuxforwork/ml4w-quickshell-
 
 bash <(curl -s https://raw.githubusercontent.com/anshifmonz/hypr-app-switcher/main/install.sh)
 
-# --------------------------------------------------------------
-# ML4W Dock
-# --------------------------------------------------------------
-
-bash <(curl -s https://raw.githubusercontent.com/mylinuxforwork/ml4w-dock/main/install.sh)
-
-# --------------------------------------------------------------
-# ML4W Power Menu
-# --------------------------------------------------------------
-
-bash <(curl -s https://raw.githubusercontent.com/mylinuxforwork/ml4w-powermenu/main/install.sh)
-
-# --------------------------------------------------------------
-# ML4W Walker (app launcher + its provider daemon, elephant)
-# --------------------------------------------------------------
-
-bash <(curl -s https://raw.githubusercontent.com/mylinuxforwork/ml4w-walker/main/install.sh)
-ml4w-walker add clipboard
+sal1e-walker add clipboard
 
 # --------------------------------------------------------------
 # Cursors
@@ -71,9 +52,8 @@ source $repo_path/setup/_powerkey.sh
 # Networking and Bluetooth
 # --------------------------------------------------------------
 
-# The desktop menu and the bar use NetworkManager and BlueZ. Installing the
-# packages is not enough on distributions that do not enable these services
-# by default (Arch, for example), so turn them on here.
+# The desktop menu and the bar use NetworkManager and BlueZ. Enable both
+# services so the bar and settings app work after a fresh Fedora install.
 if command -v nmcli >/dev/null 2>&1; then
     sudo systemctl enable --now NetworkManager.service 2>/dev/null ||
         echo "warning: could not enable NetworkManager.service" >&2
@@ -112,7 +92,7 @@ xdg-user-dirs-update
 # Login screen (dwm-s LightDM + slick-greeter)
 # --------------------------------------------------------------
 
-if [[ "${ML4W_NO_GREETER:-0}" != "1" ]]; then
+if [[ "${SAL1E_NO_GREETER:-0}" != "1" ]]; then
     bash "$repo_path/setup/install-greeter.sh" ||
         echo "warning: the LightDM greeter install failed; the desktop is still installed" >&2
 fi

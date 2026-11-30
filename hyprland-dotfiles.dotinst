@@ -10,8 +10,8 @@
 	"subfolder": "dotfiles",
 	"restore":[
 		{
-			"title":"ML4W OS Settings",
-			"source":".config/ml4w/settings",
+			"title":"SAL1E OS Settings",
+			"source":".config/sal1e/settings",
 			"value":true
 		},
 		{

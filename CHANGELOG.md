@@ -1,47 +1,47 @@
 Version 2.17.1
 --------------------------------------------------------
 - The sidebar is now organized in collapsible sections: Sound (with the media players), Brightness (with the Blue Light Filter), Appearance, Widgets and System. Click a section title to collapse or expand it. Sound, Brightness and Appearance are expanded by default, Widgets and System are collapsed. The state is kept while Quickshell is running
-- Add "Opacity" slider to the Appearance section of the sidebar to set the background opacity of the status bar, calendar, sidebar, wallpaper selector, dock and power menu. Only the backgrounds become transparent, the content stays fully visible. The value (0-100) is saved to ~/.config/ml4w/settings/quickshell-opacity. The default is 50%. In the status bar the slider sets the opacity of the expanded bar and the collapsed bar keeps its lighter ratio. Dock and power menu read the file with the new "opacityFile" option in the "theme" section of ~/.config/ml4w-dock/config.json and ~/.config/ml4w-powermenu/config.json. Set it to "" to keep their own "opacity" setting
-- Add "Blur" switch below the Opacity slider in the Appearance section of the sidebar to blur the background behind the status bar, calendar, sidebar, wallpaper selector, dock and power menu (on by default). The strength follows the blur settings of the selected decoration variation. While blur is on, the drop shadows of these elements are hidden, because the blur would end in a hard edge around them. Dock and power menu read the state with the new "blurFile" option in the "theme" section of their config.json. The selection is saved to ~/.config/ml4w/settings/quickshell-blur and can also be changed with ~/.config/ml4w/scripts/ml4w-quickshell-blur (on, off, toggle, get)
-- Add "Transparent Border" switch below the Blur switch in the Appearance section of the sidebar. On (default): the border of the status bar, calendar, sidebar, wallpaper selector, dock and power menu fades with the background opacity. Off: the border stays at 80% opacity. The selection is saved to ~/.config/ml4w/settings/quickshell-transparent-border. Dock and power menu read it with the new "transparentBorderFile" option in the "theme" section of their config.json
-- Add "clipboard" module to the status bar, placed right of the workspaces. It shows the number of entries in the clipboard history of the selected launcher (walker or rofi) and opens the clipboard manager on click. Add "clipboard" to modules.left/center/right in ~/.config/ml4w-statusbar/config.json to place it elsewhere
-- The walker clipboard history now shows the keybind hints like the app launcher: CTRL + D deletes the selected entry, CTRL + SHIFT + D clears the history (pinned entries are kept), CTRL + P pins an entry. "ml4w-cliphist w" now also clears the history when walker is the launcher
+- Add "Opacity" slider to the Appearance section of the sidebar to set the background opacity of the status bar, calendar, sidebar, wallpaper selector, dock and power menu. Only the backgrounds become transparent, the content stays fully visible. The value (0-100) is saved to ~/.config/sal1e/settings/quickshell-opacity. The default is 50%. In the status bar the slider sets the opacity of the expanded bar and the collapsed bar keeps its lighter ratio. Dock and power menu read the file with the new "opacityFile" option in the "theme" section of ~/.config/sal1e-dock/config.json and ~/.config/sal1e-powermenu/config.json. Set it to "" to keep their own "opacity" setting
+- Add "Blur" switch below the Opacity slider in the Appearance section of the sidebar to blur the background behind the status bar, calendar, sidebar, wallpaper selector, dock and power menu (on by default). The strength follows the blur settings of the selected decoration variation. While blur is on, the drop shadows of these elements are hidden, because the blur would end in a hard edge around them. Dock and power menu read the state with the new "blurFile" option in the "theme" section of their config.json. The selection is saved to ~/.config/sal1e/settings/quickshell-blur and can also be changed with ~/.config/sal1e/scripts/sal1e-quickshell-blur (on, off, toggle, get)
+- Add "Transparent Border" switch below the Blur switch in the Appearance section of the sidebar. On (default): the border of the status bar, calendar, sidebar, wallpaper selector, dock and power menu fades with the background opacity. Off: the border stays at 80% opacity. The selection is saved to ~/.config/sal1e/settings/quickshell-transparent-border. Dock and power menu read it with the new "transparentBorderFile" option in the "theme" section of their config.json
+- Add "clipboard" module to the status bar, placed right of the workspaces. It shows the number of entries in the clipboard history of the selected launcher (walker or rofi) and opens the clipboard manager on click. Add "clipboard" to modules.left/center/right in ~/.config/sal1e-statusbar/config.json to place it elsewhere
+- The walker clipboard history now shows the keybind hints like the app launcher: CTRL + D deletes the selected entry, CTRL + SHIFT + D clears the history (pinned entries are kept), CTRL + P pins an entry. "sal1e-cliphist w" now also clears the history when walker is the launcher
 
 Version 2.17
 --------------------------------------------------------
 - Add wallpaper carousel as a modern alternative to the wallpaper selector. Open it with SUPER + W or with the new button to the left of the search field in the wallpaper selector. Move through the wallpapers with the left and right arrow keys or the mouse wheel, and select one with Return or a click. The wallpaper is set without transition and the carousel closes after one second. Can also be opened with "qs ipc call wallpaper-carousel toggle"
 - Toggle floating for all windows of the workspace (SUPER + SHIFT + T) now arranges the floating windows in a grid with a 16px gap inside the free area of the monitor (respecting status bar and dock) instead of keeping their tiled or full screen size. A workspace with mixed tiled and floating windows is now switched completely to floating
-- Add "Window Mode" switch to the sidebar to select the window mode: off uses Tiling (default), on uses Floating. In floating mode every new window opens floating, and switching the mode converts the open windows on all workspaces (floating windows are arranged in a grid). The selection is saved to ~/.config/ml4w/settings/window-mode and can also be changed with ~/.config/ml4w/scripts/ml4w-window-mode (floating, tiling, toggle, get)
+- Add "Window Mode" switch to the sidebar to select the window mode: off uses Tiling (default), on uses Floating. In floating mode every new window opens floating, and switching the mode converts the open windows on all workspaces (floating windows are arranged in a grid). The selection is saved to ~/.config/sal1e/settings/window-mode and can also be changed with ~/.config/sal1e/scripts/sal1e-window-mode (floating, tiling, toggle, get)
 - The packages listed in setup/packages/packages (default apps: kitty, neovim, nautilus, gnome-text-editor, firefox) are installed with the initial installation only and not with updates. This enables a safe replacement of selected default apps, e.g. after uninstalling Firefox and switching to another browser, an update will not install it again
 - Add mute toggle to the volume icon of the sidebar. A click mutes the audio output, a second click unmutes it and restores the previous volume. The icon shows the current mute status, also when muted from somewhere else (e.g. status bar, keyboard or pavucontrol)
-- Add audio output menu to the volume module of the status bar. A left click opens a list of the available output devices to switch the default output; currently playing audio moves to the selected device. The "More Settings" entry opens the audio control app set with "settingsCommand" in the "volume" section of ~/.config/ml4w-statusbar/config.json (default: pavucontrol). Leave it empty to hide the entry
+- Add audio output menu to the volume module of the status bar. A left click opens a list of the available output devices to switch the default output; currently playing audio moves to the selected device. The "More Settings" entry opens the audio control app set with "settingsCommand" in the "volume" section of ~/.config/sal1e-statusbar/config.json (default: pavucontrol). Leave it empty to hide the entry
 - Add microphone slider below the loudness slider of the sidebar to set the volume of the default audio input. A click on the microphone icon mutes or unmutes the microphone, and the icon shows the current mute status
 - Screenshot menu updated: the type of screenshot (Capture Everything, Capture Active Display, Capture Selection) is now selected first, followed by Immediate or Delayed. Three new options at the top take the screenshot immediately, copy it to the clipboard and save it without further steps.
-- Add --transition option to ~/.config/ml4w/scripts/ml4w-wallpaper to override the transition effect setting for a single call (e.g. --transition none)
-- Add Hypr App Switcher (https://github.com/anshifmonz/hypr-app-switcher) to switch between the applications on the active workspace. Open it with ALT + Tab (ALT + SHIFT + Tab to switch backwards). It is installed into ~/.local/share/hypr-app-switcher and started from ml4w-autostart
+- Add --transition option to ~/.config/sal1e/scripts/sal1e-wallpaper to override the transition effect setting for a single call (e.g. --transition none)
+- Add Hypr App Switcher (https://github.com/anshifmonz/hypr-app-switcher) to switch between the applications on the active workspace. Open it with ALT + Tab (ALT + SHIFT + Tab to switch backwards). It is installed into ~/.local/share/hypr-app-switcher and started from sal1e-autostart
 
 Version 2.16.1
 --------------------------------------------------------
-- The power menu has moved into its own repository: https://github.com/mylinuxforwork/ml4w-powermenu. It is installed into ~/.local/share/ml4w-powermenu and started from ml4w-autostart. Its installer adds the ml4w-powermenu command (~/.local/bin/ml4w-powermenu) to start, stop and control the power menu (toggle, open, close, reload, edit). Custom scripts or keybindings using "qs ipc call power toggle" must be changed to "ml4w-powermenu toggle"
+- The power menu has moved into its own repository: https://github.com/ShariqueSalie/ss-dotfiles/tree/main/vendor/sal1e-powermenu. It is installed into ~/.local/share/sal1e-powermenu and started from sal1e-autostart. Its installer adds the sal1e-powermenu command (~/.local/bin/sal1e-powermenu) to start, stop and control the power menu (toggle, open, close, reload, edit). Custom scripts or keybindings using "qs ipc call power toggle" must be changed to "sal1e-powermenu toggle"
 - Add key board control for the power menu. Select the module with up and down arrow keys and confirm with Return.
-- Add ~/.config/ml4w-powermenu/config.json to configure the power menu: the order of the buttons (buttons can also be hidden), the command of each button, and the size, spacing, shape, animation and colors of the menu
-- The ML4W OS autostart log has moved from ~/.mydotfiles/ml4w-autostart.log to ~/.local/state/ml4w-os-hyprland. Each start writes a new log file named with the date and time (e.g. ml4w-autostart-2026-10-02_08-32-45.log), and only the last 10 logs are kept
+- Add ~/.config/sal1e-powermenu/config.json to configure the power menu: the order of the buttons (buttons can also be hidden), the command of each button, and the size, spacing, shape, animation and colors of the menu
+- The SAL1E OS autostart log has moved from ~/.mydotfiles/sal1e-autostart.log to ~/.local/state/sal1e-os-hyprland. Each start writes a new log file named with the date and time (e.g. sal1e-autostart-2026-10-02_08-32-45.log), and only the last 10 logs are kept
 - Add "Keybinds" button to the upper right of the sidebar to show all keybindings. The "All keybindings" button in the Welcome app has been renamed to "All Keybinds"
-- Add "Launcher" switch to the sidebar to select the application launcher: on uses Walker, off uses Rofi. The selection is saved to ~/.config/ml4w/settings/launcher
+- Add "Launcher" switch to the sidebar to select the application launcher: on uses Walker, off uses Rofi. The selection is saved to ~/.config/sal1e/settings/launcher
 
 Version 2.16
 --------------------------------------------------------
 - Add Blue Light Filter toggle switch to sidebar in addition to SUPER + SHIFT + H
 - New quickshell windows installation script added. Using the latest version from GitHub
-- Welcome app is now using the version information from ~/.config/ml4w/version.json
-- The statusbar is now configured in one place only: ~/.config/ml4w-statusbar/config.json. The file is created on first start (migrated from the former ~/.config/ml4w-statusbar/statusbar.json or ~/.config/ml4w/settings/statusbar.json, which has been removed) and can be edited directly
-- The dock is now configured in one place only: ~/.config/ml4w-dock/config.json. The file is created on first start (migrated from the former ~/.config/ml4w-dock/dock.json or ~/.config/ml4w/settings/dock.json, which has been removed) and can be edited directly
+- Welcome app is now using the version information from ~/.config/sal1e/version.json
+- The statusbar is now configured in one place only: ~/.config/sal1e-statusbar/config.json. The file is created on first start (migrated from the former ~/.config/sal1e-statusbar/statusbar.json or ~/.config/sal1e/settings/statusbar.json, which has been removed) and can be edited directly
+- The dock is now configured in one place only: ~/.config/sal1e-dock/config.json. The file is created on first start (migrated from the former ~/.config/sal1e-dock/dock.json or ~/.config/sal1e/settings/dock.json, which has been removed) and can be edited directly
 - Add new configuration for the status bar to define an alternative calendar app that can be launched with a right click on the clock module.
 - Add new menu items "Open .mydotfiles Folder" and "Open Backup Folder" to the System menu of the Welcome app. Both open in your configured filemanager.
-- Add launcher button to the left side of the dock. Left click opens the application launcher, right click opens the dock menu with Reload Dock, Settings and Edit configuration. The button can be hidden with the Launcher Icon switch in the dock settings or "launcherButton": false in ~/.config/ml4w-dock/config.json
-- Add settings dialog to the dock. Open it from the dock menu, from Settings in the Dock menu of the sidebar or with ml4w-dock settings. The Dock Autohide switch has moved from the sidebar into the new dialog
-- The dock has moved into its own repository: https://github.com/mylinuxforwork/ml4w-dock. It is installed into ~/.local/share/ml4w-dock and started from ml4w-autostart. Its installer adds the ml4w-dock command (~/.local/bin/ml4w-dock) to start, stop and control the dock (toggle, enable, disable, autohideToggle, reload, settings, edit)
-- Add "editorCommand" to ~/.config/ml4w-dock/config.json to set the editor that opens the dock configuration. Falls back to xdg-open when it is empty or not found
+- Add launcher button to the left side of the dock. Left click opens the application launcher, right click opens the dock menu with Reload Dock, Settings and Edit configuration. The button can be hidden with the Launcher Icon switch in the dock settings or "launcherButton": false in ~/.config/sal1e-dock/config.json
+- Add settings dialog to the dock. Open it from the dock menu, from Settings in the Dock menu of the sidebar or with sal1e-dock settings. The Dock Autohide switch has moved from the sidebar into the new dialog
+- The dock has moved into its own repository: https://github.com/ShariqueSalie/ss-dotfiles/tree/main/vendor/sal1e-dock. It is installed into ~/.local/share/sal1e-dock and started from sal1e-autostart. Its installer adds the sal1e-dock command (~/.local/bin/sal1e-dock) to start, stop and control the dock (toggle, enable, disable, autohideToggle, reload, settings, edit)
+- Add "editorCommand" to ~/.config/sal1e-dock/config.json to set the editor that opens the dock configuration. Falls back to xdg-open when it is empty or not found
 
 Version 2.15.1
 --------------------------------------------------------
@@ -58,17 +58,17 @@ Version 2.15
   SUPER + S to toggle the scatchpad workspace.
 - Fedora Copr updates
 - Using Quickshell Status Bar as default (due to existing mouse click issue on Waybar stable). Waybar can be selected from the sidebar.
-- Global ML4W Themes have been temporarily removed. They will be back soon.
+- Global SAL1E Themes have been temporarily removed. They will be back soon.
 - walker and nwg-dock-hyprland configs removed
 
 Version 2.14.1
 --------------------------------------------------------
-- The Quickshell statusbar can be configured in ~/.config/ml4w-statusbar/statusbar.json The file must be created individually. The full list of configuration options are available here: https://ml4w.com/os/ml4w-apps/statusbar
+- The Quickshell statusbar can be configured in ~/.config/sal1e-statusbar/statusbar.json The file must be created individually. The full list of configuration options are available here: https://sal1e.com/os/sal1e-apps/statusbar
 - You can keep the status bar expanded with new setting "alwaysExpanded": true for the bar section. Also available as a toggle switch in the sidebar.
 - Flexible width for the statusbar if the width of "expandedWidth": 680 is not enough.
 - New status bar modules: Volume control, battery status, power profile plus submenu
 - Status Bar (Waybar or Quickshell) can be reloaded with SUPER + SHIFT + B and toggled with SUPER + CTRL + B
-- Added Network Manager Applet (nm-applet) to ml4w-autostart
+- Added Network Manager Applet (nm-applet) to sal1e-autostart
 - Rofi menues can be closed by clicking outside of Rofi.
 
 Version 2.14.0
@@ -86,7 +86,7 @@ Version 2.13.0
 - Hyprland Configuration converted into new lua format.
 - hyprsysteminfo added to Welcome App
 - hyprshutdown added to Power App
-- Add .conf cleanup script ~/.config/ml4w/scripts/ml4w-remove-conf to remove all .conf files from ~/.config/hypr that has been replaced with .lua
+- Add .conf cleanup script ~/.config/sal1e/scripts/sal1e-remove-conf to remove all .conf files from ~/.config/hypr that has been replaced with .lua
 - Wallpaper folder can be set directly in the wallpaper widget
 - Prepared for HyprMod. Can be installed from the Welcome App. Shows additional launch buttons on Welcome App and Sidebar if installed.
 - Drop Shadows added to Quickshell PanelWindows for UI consistance.
@@ -113,11 +113,11 @@ Version 2.12.1
 
 Version 2.12.0
 --------------------------------------------------------
-- Flatpaks ML4W Welcome App, Settings App, Sidebar App and Calendar App replaced with Quickshell
+- Flatpaks SAL1E Welcome App, Settings App, Sidebar App and Calendar App replaced with Quickshell
 - wlogout replaced with a Quickshell widget
-- ML4W Hyprland Settings app can be installed optionally from the Welcome app or as described here: https://github.com/mylinuxforwork/hyprland-settings
-- New snapshot script for timeshift and grub-btrfs ~/.config/ml4w/scripts/ml4w-snapshot supporting Arch, Fedora based distros and openSuse Tumbleweed
-- New pacman update script for Arch to enable colors, parallel downloads and ILoveCandy ~/.config/ml4w/scripts/ml4w-pacman
+- HyprMod is the supported Hyprland GUI; the old optional settings app is no longer used.
+- New snapshot script for timeshift and grub-btrfs ~/.config/sal1e/scripts/sal1e-snapshot supporting Arch, Fedora based distros and openSuse Tumbleweed
+- New pacman update script for Arch to enable colors, parallel downloads and ILoveCandy ~/.config/sal1e/scripts/sal1e-pacman
 - New keybinding to toggle the active window to floating and pin: SUPER+ALT+T
 - New keybinding to toggle the calendar widget: SUPER+CTRL+C
 - Quickshell Overview added. Can be toggled with CTRL+TAB
@@ -125,8 +125,8 @@ Version 2.12.0
 Version 2.11.1
 --------------------------------------------------------
 - Compatible with Hyprland 0.54.x
-- Neovim configuration moved to own repository https://github.com/mylinuxforwork/ml4w-nvim 
-- Install the ML4W nvim configuration from the Welcome App in Settings/Options or with ~/.config/ml4w/scripts/ml4w-install-nvim
+- Neovim configuration moved to own repository https://github.com/ShariqueSalie/ss-dotfiles/tree/main/vendor/sal1e-nvim
+- Install the SAL1E nvim configuration from the Welcome App in Settings/Options or with ~/.config/sal1e/scripts/sal1e-install-nvim
 - New default icon theme kora-pgrey
 - Switched back to Bibata Cursor Theme
 - New keybinding: SUPER+SHIFT+M to toggle between dark and light mode
@@ -134,20 +134,20 @@ Version 2.11.1
 
 Version 2.11.0
 --------------------------------------------------------
-- The SDDM script can copy the current wallpaper to SDDM and use it as a background image. Start the script with ~/.config/ml4w/scripts/ml4w-install-sddm or from the Welcome App/Settings/Display Manager
-- New installation script based on the script based ML4W Dotfiles Installer
+- The SDDM script can copy the current wallpaper to SDDM and use it as a background image. Start the script with ~/.config/sal1e/scripts/sal1e-install-sddm or from the Welcome App/Settings/Display Manager
+- New installation script based on the script based SAL1E Dotfiles Installer
 - New Default Wallpaper
 
 Version 2.10.1
 --------------------------------------------------------
-- ML4W Logo added to fastfetch
-- Hide fastfetch by adding a file to ~/.config/ml4w/settings/hide-fastfetch
-- Add script to install sddm and the ml4w theme based on SilentSDDM ~/.config/ml4w/scripts/ml4w-install-sddm or from the Welcome App/Settings/Display Manager
-- IMPORTANT: Started to cleanup and renaming scripts in ~/.config/ml4w/scripts/ Please make sure that all your customization target to the new file names.
+- SAL1E Logo added to fastfetch
+- Hide fastfetch by adding a file to ~/.config/sal1e/settings/hide-fastfetch
+- Add script to install sddm and the sal1e theme based on SilentSDDM ~/.config/sal1e/scripts/sal1e-install-sddm or from the Welcome App/Settings/Display Manager
+- IMPORTANT: Started to cleanup and renaming scripts in ~/.config/sal1e/scripts/ Please make sure that all your customization target to the new file names.
 
 Version 2.10.0
 --------------------------------------------------------
-- Project renamed to ML4W OS
+- Project renamed to SAL1E OS
 - Live ISO and installation script available (BETA)
 - btop is now using the matugen generated color theme
 - New Calendar App with the possibility to add events. CREDITS TO https://github.com/defaltastra
@@ -173,7 +173,7 @@ Version 2.9.9.4
 - Global Theme support: CTRL+ALT+T to open the theme selector
 - New global glass theme
 - New Animation Smooth: You can select it in the Settings app.
-- Dock Auto-hide can be activated by adding a file dock-autohide into .config/ml4w/settings (BETA)
+- Dock Auto-hide can be activated by adding a file dock-autohide into .config/sal1e/settings (BETA)
 - New Default Cursor Theme ArcAurora with two additional variants
 - Terminal CLI: Enter 'apps' to launch the launcher script
 - Terminal CLI: Enter 'screenshot' to launch the screenshot script
@@ -184,21 +184,21 @@ Version 2.9.9.4
 - Terminal CLI: Enter 'lock' to lock the screen with hyprlock
 - Terminal CLI: Enter 'quick' to start the quicklinks script
 - Terminal CLI: Enter 'wallpaper' to start the wallpaper selector CLI
-- New screenshot configuration file names (without .sh) in ~/.config/ml4w/settings
+- New screenshot configuration file names (without .sh) in ~/.config/sal1e/settings
 
 Version 2.9.9.3
 --------------------------------------------------------
 - New Default icons Colloid
 - Improved Waybar modern theme and new minimal version
 - Reduced border size to 2px
-- Border size of NWG Dock Hyprland can be modified in ~/.config/ml4w/settings/dock-border.css
-- Walker can be optionally activated as system-wide launcher (except screenshot). https://mylinuxforwork.github.io/dotfiles/configuration/walker
+- Border size of NWG Dock Hyprland can be modified in ~/.config/sal1e/settings/dock-border.css
+- Walker can be optionally activated as system-wide launcher (except screenshot).
 - New default wallpaper
 - Arch setup script checks for installed AUR helper (yay or paru)
 
 Version 2.9.9.2
 --------------------------------------------------------
-- New ML4W Logo
+- New SAL1E Logo
 - Compatible with Hyprland 0.51.x
 - New default wallpaper
 - New swaync layout with dark or light theme support
@@ -206,23 +206,23 @@ Version 2.9.9.2
 Version 2.9.9.1
 --------------------------------------------------------
 - Full dark and light theme support. Change preferred theme in nw-look. A listener script will reload waybar and nwg-dock-hyprland when the file ~/.config/gtk-4.0/settings.ini will be changed.
-- Waybar Theme ML4W Modern Dark and Light consolidated into ML4W Modern Theme
+- Waybar Theme SAL1E Modern Dark and Light consolidated into SAL1E Modern Theme
 - Wallust removed as color generator. Not needed anymore for kitty colors.
 - Fish configuration added and shell selection script extended.
 - New default wallpaper
-- New sidepad feature to move windows to the right side of the screen. https://mylinuxforwork.github.io/dotfiles/usage/sidepad
+- New sidepad feature to move windows to the right side of the screen.
 - New focus script: Select window and switch to workspace with CTRL + Tab
 - New Sidebar App layout with Light/Dark theme toggle button
 
 Version 2.9.9
 --------------------------------------------------------
-- Legacy installer removed and folders restructured 
+- Legacy installer removed and folders restructured
 - Font Awesome 7 support added
 - Optimized setup script to reduce the installation time of dependencies
 - Waybar with blurred background as default (powered by Hyprland). Can be switched off in the Dotfiles Settings app/Appearance/Decoration Variations -> no blur
-- ML4W blur theme removed. See above to toggle blur
+- SAL1E blur theme removed. See above to toggle blur
 - Add Display Zoom: Zoom in with SUPER+SHIFT+Mousewheel up, Zoom out with SUPER+SHIFT+Mousewheel down, Reset Zoom with SUPER+SHIFT+Z
-- Link to ML4W Wallpaper Bank added to Welcome App main menu
+- Link to SAL1E Wallpaper Bank added to Welcome App main menu
 - Specific variations for game mode added to start Hyprland in game mode: Settings app, Appearance: Decoration: gamemode.conf, Window: gamemode.conf, Animation: disabled.conf
 
 Version 2.9.8.8
@@ -232,17 +232,17 @@ Version 2.9.8.8
 
 Version 2.9.8.7
 --------------------------------------------------------
-- New Wiki launched under https://mylinuxforwork.github.io/dotfiles/
-- Configuration prepared for Dotfiles Installer https://mylinuxforwork.github.io/dotfiles-installer/ with setup scripts for Arch Linux, Fedora and openSuse Tumbleweed
-- All ML4W apps are following now the GTK4 Theme. Please make sure that the ml4w-repo is added to your system and all ml4w flatpaks are installed system wide, not user
+- New project wiki launched for the dotfiles.
+- Configuration prepared for the dotfiles installer with Fedora setup scripts.
+- All SAL1E apps are following now the GTK4 Theme. Please make sure that the sal1e-repo is added to your system and all sal1e flatpaks are installed system wide, not user
 - Improved waybar modern theme
-- Installation of Sequoia Theme removed from the installation script 
+- Installation of Sequoia Theme removed from the installation script
 - You can restore the standard SDDM Theme and install your custom display manager individually.
-- How to install Sequoia Theme guide on ML4W Dotfiles Wiki https://github.com/mylinuxforwork/dotfiles/wiki/Customize-sddm
+- How to install Sequoia Theme guide on SAL1E Dotfiles Wiki https://github.com/ShariqueSalie/ss-dotfiles/wiki/Customize-sddm
 - Wallust for terminal color generation
 - New immediate screenshot keybindings: `SUPER+ALT+F` for fullscreen, `SUPER+ALT+S` for area screenshot
-- AUR packages of ML4W Dotfiles removed. Please use the install script from https://mylinuxforwork.github.io/dotfiles/
-- Default Wallpaper folder moved to `~/.config/ml4w/wallpapers` and new default wallpaper
+- AUR packages of SAL1E Dotfiles removed. Fedora installs packages with dnf.
+- Default Wallpaper folder moved to `~/.config/sal1e/wallpapers` and new default wallpaper
 
 Version 2.9.8.6
 --------------------------------------------------------
@@ -260,26 +260,26 @@ Version 2.9.8.5
 
 Version 2.9.8.4
 --------------------------------------------------------
-- New app icons for ML4W apps
+- New app icons for SAL1E apps
 - Optimizations for app positions
-- Hypridle must be configured in ~/.config/hypr/hypridle.conf due to compatibility reasons (removed from ML4W Settings App)
+- Hypridle must be configured in ~/.config/hypr/hypridle.conf due to compatibility reasons (removed from SAL1E Settings App)
 
 Version 2.9.8.3
 --------------------------------------------------------
 - Compatible with Hyprland 0.48
 - New keybinding: Switch between selected windows with ALT + Tab
 - New default animation and animation-end4.conf (credits to end4)
-- Add cursor trail to kitty (Can be disabled in .config/ml4w/settings/kitty-cursor-trail.conf)
+- Add cursor trail to kitty (Can be disabled in .config/sal1e/settings/kitty-cursor-trail.conf)
 - Window Rules compatible with Hyprland 0.48.x
 - New Default Wallpaper
 
 Version 2.9.8.2
 --------------------------------------------------------
-- ML4W Hyprland Settings App converted to Flatpak
+- SAL1E Hyprland Settings App converted to Flatpak
 - Add uwsm for Arch Linux distributions
-- Now with nwg-displays support (https://github.com/mylinuxforwork/dotfiles/wiki/Monitor-Configuration)
+- Now with nwg-displays support (https://github.com/ShariqueSalie/ss-dotfiles/wiki/Monitor-Configuration)
 - Tiled Windows can be swapped now with SUPER+ALT+Arrowkey
-- Added floating class for Ghostty ml4w.dotfiles.floating (--class=ml4w.dotfiles.floating)
+- Added floating class for Ghostty sal1e.dotfiles.floating (--class=sal1e.dotfiles.floating)
 - Add power profiles daemon module to waybar
 
 Version 2.9.8.1
@@ -289,8 +289,8 @@ Version 2.9.8.1
 
 Version 2.9.8
 --------------------------------------------------------
-- All ML4W Apps (except Hyprland Settings for now) are now flatpak apps.
-- New ML4W Sidebar App gives quick access to selected configurations. It replaces the ags sidebar.
+- All SAL1E Apps (except Hyprland Settings for now) are now flatpak apps.
+- New SAL1E Sidebar App gives quick access to selected configurations. It replaces the ags sidebar.
 - All apps are supporting now light and dark theme. Change the color theme in nwg-look for GTK and/or QT6.
 - SwayNC added as new notification center with additional features.
 - Installation of kitty, nvim, .bashrc and .zshrc configurations require user confirmation for overwriting.
@@ -299,10 +299,10 @@ Version 2.9.8
 Version 2.9.7.4
 --------------------------------------------------------
 - New default wallpaper
-- New default waybar theme ML4W Modern
+- New default waybar theme SAL1E Modern
 - Improved sidebar layout including power functions
 - Kitty now with JetBrainsMono font
-- Workspaces Variations added to ML4W Settings App
+- Workspaces Variations added to SAL1E Settings App
 
 Version 2.9.7.3
 --------------------------------------------------------
@@ -322,16 +322,16 @@ Version 2.9.7.1
 --------------------------------------------------------
 - New horizontal wlogout layout
 - Hibernate option removed. Requires individual system setup
-- Timezone for waybar clock can be set individually in the ML4W Settings App
+- Timezone for waybar clock can be set individually in the SAL1E Settings App
 - Installation of nwg-hyprland-dock via installation options
 - nwg-hyprland-dock can be toggled in settings app
-- New Waybar Theme ml4w-modern (+ versions)
+- New Waybar Theme sal1e-modern (+ versions)
 - New Rofi Layout for App Launcher
 - New Terminal prompt theme
 
 Version 2.9.7.0
 --------------------------------------------------------
-- Fedora support added. Please see the installation instruction on https://github.com/mylinuxforwork/dotfiles/wiki
+- Fedora support added. Please see the installation instruction on https://github.com/ShariqueSalie/ss-dotfiles/wiki
 - One command installation added for Fedora and Arch based distributions
 - New default wallpaper added
 
@@ -347,14 +347,14 @@ Version 2.9.6.6
 
 Version 2.9.6.5
 --------------------------------------------------------
-- New SDDM login theme sequoia. Theme can be customized by renaming the file .config/ml4w/settings/sddm/theme.tpl to theme.conf
-- NVIDIA driver installation script added. Start the installation with ml4w-hyprland-setup -m nvidia
+- New SDDM login theme sequoia. Theme can be customized by renaming the file .config/sal1e/settings/sddm/theme.tpl to theme.conf
+- NVIDIA driver installation script added. Start the installation with sal1e-hyprland-setup -m nvidia
 
 Version 2.9.6.4
 --------------------------------------------------------
-- Kitty is the new default terminal (Replace alacritty with kitty in the ML4W Settings App/Default terminal)
+- Kitty is the new default terminal (Replace alacritty with kitty in the SAL1E Settings App/Default terminal)
 - Kitty is supporting pywal colors
-- New installation options script to install additional packages. Can be opened from the ML4W Welcome App.
+- New installation options script to install additional packages. Can be opened from the SAL1E Welcome App.
 - Added pywalfox support to color Firefox based on wallpaper colors
 - Fixed eza icons on zsh terminal
 - Subfolders in .config can be protected with an empty file PROTECTED
@@ -367,70 +367,70 @@ Version 2.9.6.3
 - Updated ags sidebar layout
 - Calendar widget shows always current date when opening
 - Wallpaper, Effects and waybar theme switcher button moved into sidebar
-- Settings group in waybar can be hidden in the ML4W Settings App
+- Settings group in waybar can be hidden in the SAL1E Settings App
 - Wallpaper cache covering also blurred images
 - Added "Open in terminal" feature to Nautilus
 - New default wallpaper.
 
 Version 2.9.6.2
 --------------------------------------------------------
-- App Menu icon can be hidden from the ML4W Settings App
+- App Menu icon can be hidden from the SAL1E Settings App
 - Setup script optimize the keybindings if french keyboard layout (fr) is selected
 - Add full waypaper features with waypaper 2.3. Brings back swww support including animations.
-- ML4W apps will be now installed into the linux file system
+- SAL1E apps will be now installed into the linux file system
 
 Version 2.9.6.1
 --------------------------------------------------------
 - AGS calendar widget moved from sidebar into own widget. Opens with click on clock module in waybar
-- settings.json removed and moved all settings into dedicated files in ~/.config/ml4w/settings/
+- settings.json removed and moved all settings into dedicated files in ~/.config/sal1e/settings/
 - New standard animation configuration
-- Quicklinks Module can be hidden from the ML4W Settings App
+- Quicklinks Module can be hidden from the SAL1E Settings App
 
 Version 2.9.6
 --------------------------------------------------------
-- ML4W Dotfiles now available as AUR: ml4w-hyprland (latest release) and ml4w-hyprland-git (rolling release with latest commits)
-- ~/dotfiles-versions folder renamed to ~/.ml4w-hyprland
-- Switch between bash and zsh from the ML4W Welcome App (Settings -> System -> Change shell)
+- SAL1E Dotfiles now available as AUR: sal1e-hyprland (latest release) and sal1e-hyprland-git (rolling release with latest commits)
+- ~/dotfiles-versions folder renamed to ~/.sal1e-hyprland
+- Switch between bash and zsh from the SAL1E Welcome App (Settings -> System -> Change shell)
 - New modular and extendable bashrc structure in ~/.config/bashrc
 - .bashrc_custom moved into folder ~/.config/bashrc/bashrc_custom
 - New modular and extendable zshrc structure in ~/.config/zshrc
-- Gnome Calculator (SUPER+CTRL+C) and Emoji Picker Smile (SUPER+CTRL+C) added (Can be changed in the ML4W Dotfiles Settings App)
+- Gnome Calculator (SUPER+CTRL+C) and Emoji Picker Smile (SUPER+CTRL+C) added (Can be changed in the SAL1E Dotfiles Settings App)
 - Add Swapsplit keybinding: SUPER + K
-- Folder and filename format for screenshots can be defined in screenshot-filename.sh and screenshot-folder.sh in ~/.config/ml4w/settings/
-- The installer detects the AUR Helper in use. You can use paru instead of yay by installing paru and add paru to ~/.config/ml4w/settings/aur.sh
+- Folder and filename format for screenshots can be defined in screenshot-filename.sh and screenshot-folder.sh in ~/.config/sal1e/settings/
+- The installer detects the AUR Helper in use. You can use paru instead of yay by installing paru and add paru to ~/.config/sal1e/settings/aur.sh
 
 Version 2.9.5
 --------------------------------------------------------
 - The folder name and location of the dotfiles folder can be now individual defined during the update and installation.
-- You can copy the dotfiles folder to another location and rename it. The folder can the be activated with the ML4W Welcome App.
+- You can copy the dotfiles folder to another location and rename it. The folder can the be activated with the SAL1E Welcome App.
 - The installation and update steps can be fully automated with the new automation.sh script.
 - Backlight module to waybar for laptop users added.
 - Post Installation Script added. Will be executed once after the first installation to install needed packages like xdg-desktop-portal-gtk
 - New wallpaper effects added. Right click on waybar wallpaper icon
 
 Version 2.9.4
-https://github.com/mylinuxforwork/dotfiles/milestone/1?closed=1
+Archived upstream milestone.
 --------------------------------------------------------
-- EWW replaced with AGS. New ML4W Sidebar based on AGS
-- New hook.sh and post.sh installation scripts. https://github.com/mylinuxforwork/dotfiles/wiki/Hook-and-Post-Installation-Scripts
-- Add Flatpak installation option to the installation script https://github.com/mylinuxforwork/dotfiles/issues/43
-- Position of dunst can be changed in the ML4W Dotfiles App
+- EWW replaced with AGS. New SAL1E Sidebar based on AGS
+- New hook.sh and post.sh installation scripts. https://github.com/ShariqueSalie/ss-dotfiles/wiki/Hook-and-Post-Installation-Scripts
+- Add Flatpak installation option to the installation script.
+- Position of dunst can be changed in the SAL1E Dotfiles App
 - Screenshot script based on grimblast.
-- New screenshot editor pinta added to package list. Editor can be changed in the ML4W Dotfiles app and in dotfiles/.settings/screenshot-editor.sh
+- New screenshot editor pinta added to package list. Editor can be changed in the SAL1E Dotfiles app and in dotfiles/.settings/screenshot-editor.sh
 
 Version 2.9.3
-https://github.com/mylinuxforwork/dotfiles/blob/main/CHANGELOG.md
+https://github.com/ShariqueSalie/ss-dotfiles/blob/main/CHANGELOG.md
 --------------------------------------------------------
-- ML4W .bashrc can be extended by adding a file .bashrc_custom in your home directory to create custom aliases and more
+- SAL1E .bashrc can be extended by adding a file .bashrc_custom in your home directory to create custom aliases and more
 - Adding Missioncontrol as new systeminfo app
-- New animation variation animations-dynamic.conf. Requires some resources and is therefore not recommended for installations on virtual machines or slower systems. Can be selected in the ML4W Dotfiles Settings app.
+- New animation variation animations-dynamic.conf. Requires some resources and is therefore not recommended for installations on virtual machines or slower systems. Can be selected in the SAL1E Dotfiles Settings app.
 - New repository folder structure. All configuration dotfiles are now separated from the installer in the folder dotfiles
 
 Version 2.9.2.1
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.9.2.1
 --------------------------------------------------------
-- ML4W Sidebar performance optimized. Bug fixed of memory script.
-- Alternatively to the ML4W Welcome App you can start the Update script from a terminal with the command ml4w-update (ML4W .bashrc must be used)
+- SAL1E Sidebar performance optimized. Bug fixed of memory script.
+- Alternatively to the SAL1E Welcome App you can start the Update script from a terminal with the command sal1e-update (SAL1E .bashrc must be used)
 - Switched from Chromium to Firefox as default browser. Firefox performs much better on Wayland. Update script will offer the installation of Firefox in case that another browser is currently activated
 - New key binding to move all windows to another workspace with SUPER+CTRL+"workspace"
 - New key binding to start the automatic wallpaper change script with SUPER+ALT+W. The delay time can be set in ~/dotfiles/.settings/wallpaper-automation.sh https://gitlab.com/stephan-raabe/dotfiles/-/wikis/Home/Wallpapers#wallpaper-automation
@@ -443,11 +443,11 @@ https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.9.2
 - Introducing waypaper as new wallpaper selector
 - Wallpaper cache for generated wallpaper variants. Will speed up the change between wallpapers if cached files exists. https://gitlab.com/stephan-raabe/dotfiles/-/wikis/Home/Wallpapers#wallpaper-cache
 - You can define custom quicklinks in waybar: https://gitlab.com/stephan-raabe/dotfiles/-/wikis/Home/Waybar#define-your-quicklinks
-- New SVG icons in waybar for ML4W and ChatGPT
-- Default waybar theme changed to ml4w-blur/white
+- New SVG icons in waybar for SAL1E and ChatGPT
+- Default waybar theme changed to sal1e-blur/white
 - Alacritty: selected text will be copied to the primary clipboard
-- General/standard Hyprland environment configuration moved to ml4w.conf (will be re-used in kvm.conf and nvidia.conf)
-- The time format in hyprlock is now aligned with the waybar clock time format that is defined in the ML4W Settings App
+- General/standard Hyprland environment configuration moved to sal1e.conf (will be re-used in kvm.conf and nvidia.conf)
+- The time format in hyprlock is now aligned with the waybar clock time format that is defined in the SAL1E Settings App
 
 Version 2.9.1.2
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.9.1.2
@@ -455,14 +455,14 @@ https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.9.1.2
 - Workspaces module in waybar updated to enable scroll to change the workspace https://gitlab.com/stephan-raabe/dotfiles/-/merge_requests/114
 - More functions deactivated in Game Mode (SUPER+ALT+G)
 - Keybindings rofi menu updated with keybinding description. Open with right mouse click on Apps waybar module
-- Fixed bug of ML4W Hyprland Settings App with Hyprland 0.41.0
+- Fixed bug of SAL1E Hyprland Settings App with Hyprland 0.41.0
 
 Version 2.9.1.1
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.9.1.1
 --------------------------------------------------------
 - New installation method for sddm sugar candy theme. Instead of using yay, the installer will download the ZIP from the repository, extract it to the Downloads folder and copy the files to the destination folder.
 - A gamemode can be toggled with SUPER+ALT+G. The gaming mode will disable the animations and blur.
-- Added a black ML4W Icon for black waybar themes
+- Added a black SAL1E Icon for black waybar themes
 
 Version 2.9.1
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.9.1
@@ -478,7 +478,7 @@ For auto-activation at a dedicated time please set the filter to off and follow 
 - During the installation of the keyboard, it can be selected between a desktop and laptop optimized configuration https://gitlab.com/stephan-raabe/dotfiles/-/issues/319.
 - RDP launch script updated https://gitlab.com/stephan-raabe/dotfiles/-/issues/336
 - Nvidia environment configuration updated https://gitlab.com/stephan-raabe/dotfiles/-/issues/327
-- Pacman can be configured for parallel downloads, colors and more during the installation and with the ML4W Settings app https://gitlab.com/stephan-raabe/dotfiles/-/issues/316
+- Pacman can be configured for parallel downloads, colors and more during the installation and with the SAL1E Settings app https://gitlab.com/stephan-raabe/dotfiles/-/issues/316
 - Image conversions with imagemagick can be enabled for wallpapers. Right click on wallpaper module in waybar. You can add more effects in ~/dotfiles/hypr/effects/wallpaper
 - ChatGPT Window opens on the left screen side in floating mode
 - New default wallpaper
@@ -488,25 +488,25 @@ For auto-activation at a dedicated time please set the filter to off and follow 
 Version 2.9
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.9
 --------------------------------------------------------
-- New Hyprland Settings App. Can be launched from the App Launcher, the ML4W Welcome App or the new ML4W logo context menu (right click)
-- Added sidebar menu. Start with click on ML4W Logo in Waybar. Right click starts the welcome app
+- New Hyprland Settings App. Can be launched from the App Launcher, the SAL1E Welcome App or the new SAL1E logo context menu (right click)
+- Added sidebar menu. Start with click on SAL1E Logo in Waybar. Right click starts the welcome app
 - Updated hyprlock screen showing the wallpaper in a circle. hyprlock 3 required
-- Waybar Taskbar Module hidden by default. Can be enabled again in the ML4W Settings App
+- Waybar Taskbar Module hidden by default. Can be enabled again in the SAL1E Settings App
 - Hyprpaper is now the default wallpaper engine. swww can be activated
 - Animations can be disabled in the Dotfiles Settings app
 - Animations can be toggled (enabled/disabled) temporarily with SUPER + SHIFT + A
 - Keyboard layout is part of the system information module of waybar
-- nm-applet can be started from the ML4W Welcome App menu Settings/System
-- New diagnosis features checks that essential command are available. Enter ml4w-diagnosis in a terminal or from the ML4W Welcome App
+- nm-applet can be started from the SAL1E Welcome App menu Settings/System
+- New diagnosis features checks that essential command are available. Enter sal1e-diagnosis in a terminal or from the SAL1E Welcome App
 
 Version 2.8.4
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.8.4
 --------------------------------------------------------
-- In the ML4W Dotfiles Settings App you can now switch between the wallpaper applications swww or hyprpaper. In case of issues with the default application swww you can select hyprpaper. The wallpaper application can also be disabled but background images for wlogout, hyprlock and rofi will be generated with the selected wallpaper.
+- In the SAL1E Dotfiles Settings App you can now switch between the wallpaper applications swww or hyprpaper. In case of issues with the default application swww you can select hyprpaper. The wallpaper application can also be disabled but background images for wlogout, hyprlock and rofi will be generated with the selected wallpaper.
 PLEASE NOTE: Logout & Login is required after a change.
 - New folder structure for backups: dotfiles-versions/backup holds the latest backup, dotfiles-versions/archive stores archived backups
 - Installer can now backup configurations in .config before overwriting by dotfiles
-- You can uninstall the ML4W dotfiles with the new uninstaller script starting from the ML4W dotfiles or by executing ~/dotfiles/uninstall.sh
+- You can uninstall the SAL1E dotfiles with the new uninstaller script starting from the SAL1E dotfiles or by executing ~/dotfiles/uninstall.sh
 - Using the hypridle.conf suggested by https://wiki.hyprland.org/Hypr-Ecosystem/hypridle/
 
 Version 2.8.3.4
@@ -521,8 +521,8 @@ Version 2.8.3.2
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.8.3.2
 --------------------------------------------------------
 - Replace rofi with rofi-lbonn-wayland to get rofi wayland support
-- Several modifications in the ML4W Welcome App
-- ML4W Settings App allows to set between 1 and 10 Hyprland workspaces
+- Several modifications in the SAL1E Welcome App
+- SAL1E Settings App allows to set between 1 and 10 Hyprland workspaces
 
 Version 2.8.3.1
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.8.3.1
@@ -532,14 +532,14 @@ https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.8.3.1
 Version 2.8.3
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.8.3
 --------------------------------------------------------
-- New ML4W Dotfiles Settings App based on GTK4 with many new customization options
-- Hyprlock with blurred version of the current wallpaper as background. Blur strength can be adjusted in the ML4W Dotfiles Settings app
+- New SAL1E Dotfiles Settings App based on GTK4 with many new customization options
+- Hyprlock with blurred version of the current wallpaper as background. Blur strength can be adjusted in the SAL1E Dotfiles Settings app
 - Hyprlock now showing the current time and username
 
 Version 2.8.2.1
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.8.2
 --------------------------------------------------------
-- ML4W Welcome app includes more settings for hypridle. Incl. recommendation from Hyprland Wiki
+- SAL1E Welcome app includes more settings for hypridle. Incl. recommendation from Hyprland Wiki
 
 Version 2.8.2
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.8.2
@@ -549,7 +549,7 @@ General:
 - snapshot.sh script check now for required timeshift and (optional) grub-btrfs packages
 - Waybar Bluetooth module now hides automatically if no bluetooth device is detected. Please check that "bluetooth" is not commented out in ~/dotfiles/waybar/modules.json
 - Replace hypridle-git with hypridle and hyprlock-git with hyprlock
-- Desktop file for ML4W Welcome App to be listed in application launcher + icon
+- Desktop file for SAL1E Welcome App to be listed in application launcher + icon
 
 Version 2.8.1
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.8.1
@@ -562,7 +562,7 @@ General:
 - Rofi border width can be adjusted in dotfiles/.settings/rofi-border.rasi
 - emote added to select Emojis (SUPER+.)
 
-ML4W Welcome App:
+SAL1E Welcome App:
 - Opens Hyprland systeminfo from the about menu
 - Timeshift can be installed from the settings menu
 - Terminal for Thunar can be set from the settings menu
@@ -577,11 +577,11 @@ Version 2.8
 https://gitlab.com/stephan-raabe/dotfiles/-/releases/2.8
 --------------------------------------------------------
 Hyprland:
-- New Welcome app based on GTK4. Can be launched with the icon on waybar or with the command ml4w
+- New Welcome app based on GTK4. Can be launched with the icon on waybar or with the command sal1e
 - nwg-look-bin to define a custom GTK Theme
 - Updated waybar starter theme
 - New waybar idle-inhibator icon
-- New waybar theme ml4w-minimal
+- New waybar theme sal1e-minimal
 - New window animation variation animation-moving.conf
 - New AI icon to open ChatGPT
 - Hyprland installation with hyprland package only. hyprland-git removed from the installer
@@ -627,10 +627,10 @@ General:
 
 Hyprland:
 - New Waybar Module Idle Inhibitor to deactivate the automatic start of swaylock e.g. to watch videos or for online meetings
-- Create own customization of ML4W waybar themes: https://gitlab.com/stephan-raabe/dotfiles/-/tree/main/waybar?ref_type=heads#define-your-own-config-and-stylecss-for-a-ml4w-theme
+- Create own customization of SAL1E waybar themes: https://gitlab.com/stephan-raabe/dotfiles/-/tree/main/waybar?ref_type=heads#define-your-own-config-and-stylecss-for-a-sal1e-theme
 - Wallpaper selector now with preview thumbnails
 - Settings script reworked completely. Implementation of custom modules are now possible.
-- Waybar settings module to edit some ML4W waybar themes settings on the fly
+- Waybar settings module to edit some SAL1E waybar themes settings on the fly
 - Waybar with Systray (can be hidden in settings script)
 - SDDM settings module to update the SDDM background with current wallpaper
 - All image formats are now supported for setting a wallpaper (jpg,jpeg,png,...)
@@ -667,7 +667,7 @@ Hyprland:
 - New variations for decoration and window
 - Variations for monitor settings introduced (can be used to define a custom multi-monitor setup. Please see the Hyprland Wiki)
 - More keybindings for function keys added
-- New ML4W black and white Waybar Theme (+ bottom and blur version)
+- New SAL1E black and white Waybar Theme (+ bottom and blur version)
 
 Known issues Qtile Wayland:
 - GTK dark theme not always working

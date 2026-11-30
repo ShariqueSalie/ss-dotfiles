@@ -6,7 +6,7 @@
 # systemd-logind from handling the power key, and seeds the SAL1E
 # power scripts for Hyprland/Quickshell.
 #
-# SELinux stays enabled. No AppArmor changes are made on Fedora.
+# SELinux stays enabled and firewalld remains the firewall on Fedora.
 #
 # Options:
 #   --dry-run        show what would happen, change nothing
@@ -14,6 +14,8 @@
 #   --user NAME      user whose ~/.config/sal1e/scripts is seeded
 # ------------------------------------------------------------
 set -euo pipefail
+
+REPO_BASE="${REPO_BASE:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles}"
 
 DRY_RUN=false
 INSTALL_POWERMENU=true
@@ -130,16 +132,15 @@ install_powermenu() {
         ok "sal1e-powermenu already installed"
         return 0
     fi
-    say "installing sal1e-powermenu"
+    say "installing sal1e-powermenu from the vendored copy"
     if $DRY_RUN; then
-        printf '  would run: git clone --depth=1 https://github.com/mylinuxforwork/sal1e-powermenu.git <temp>\n'
-        printf '  would run: make -C <temp> install\n'
+        printf '  would download and run the vendored sal1e-powermenu installer\n'
         return 0
     fi
     local temp_dir
     temp_dir=$(mktemp -d -t sal1e-powermenu-XXXXXX)
-    if git clone --depth=1 https://github.com/mylinuxforwork/sal1e-powermenu.git "$temp_dir" &&
-       make -C "$temp_dir" install; then
+    if curl -fsSL "$REPO_BASE/main/vendor/sal1e-powermenu/install.sh" \
+            -o "$temp_dir/install.sh" && bash "$temp_dir/install.sh"; then
         ok "sal1e-powermenu installed"
     else
         warn "sal1e-powermenu could not be installed; the power button will use sal1e-power -p instead"

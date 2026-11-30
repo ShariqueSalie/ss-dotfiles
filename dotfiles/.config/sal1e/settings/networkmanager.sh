@@ -1,0 +1,1 @@
+$(cat ~/.config/sal1e/settings/terminal.sh) --class dotfiles-floating -e ~/.config/sal1e/scripts/sal1e-network

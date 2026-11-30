@@ -156,7 +156,7 @@ fi
 
 # --- configs ------------------------------------------------------------
 # Only what works without a display. The fastfetch config points at the ss.
-# logo under .config/ml4w/assets, so that single asset comes along.
+# logo under .config/sal1e/assets, so that single asset comes along.
 PATHS=(
     ".bashrc"
     ".config/bashrc"
@@ -164,7 +164,7 @@ PATHS=(
     ".config/btop"
     ".config/vim"
     ".config/ohmyposh"
-    ".config/ml4w/assets/ss-logo.png"
+    ".config/sal1e/assets/ss-logo.png"
 )
 
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"

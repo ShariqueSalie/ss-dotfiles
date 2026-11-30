@@ -9,7 +9,7 @@ import qs.CustomTheme
 FloatingWindow {
     id: root
     visible: false
-    title: "ML4W Welcome"
+    title: "SAL1E Welcome"
     implicitWidth: 850
     implicitHeight: 560
 
@@ -21,7 +21,7 @@ FloatingWindow {
 
     FileView {
         id: versionFile
-        path: Quickshell.env("HOME") + "/.config/ml4w/version.json"
+        path: Quickshell.env("HOME") + "/.config/sal1e/version.json"
         blockLoading: true
         printErrors: false
         onLoaded: {
@@ -50,9 +50,9 @@ FloatingWindow {
 
     // --- Check if flatpak is installed when window opens ---
     Process {
-        command: ["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-command-exists hyprmod"]
+        command: ["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-command-exists hyprmod"]
         running: root.visible
-        
+
         stdout: StdioCollector {
             onStreamFinished: {
                 console.log(this.text.trim())
@@ -63,18 +63,18 @@ FloatingWindow {
     }
 
     // Define a custom reusable styled MenuItem
-    component ML4WMenuItem: MenuItem {
+    component SAL1EMenuItem: MenuItem {
         id: control
-        
+
         contentItem: Text {
             text: control.text
             font.family: Theme.fontFamily
             font.pixelSize: 14
             // Invert colors on hover
-            color: control.highlighted ? Theme.background : Theme.primary 
+            color: control.highlighted ? Theme.background : Theme.primary
             verticalAlignment: Text.AlignVCenter
         }
-        
+
         background: Rectangle {
             implicitWidth: 220
             implicitHeight: 36
@@ -84,7 +84,7 @@ FloatingWindow {
         }
     }
 
-    component ML4WMenuSeparator: MenuSeparator {
+    component SAL1EMenuSeparator: MenuSeparator {
         contentItem: Rectangle {
             implicitWidth: 200
             implicitHeight: 1
@@ -121,68 +121,68 @@ FloatingWindow {
                 enter: Transition { NumberAnimation { property: "opacity"; from: 0.0; to: 1.0; duration: 200; easing.type: Easing.OutQuad } }
                 exit: Transition { NumberAnimation { property: "opacity"; from: 1.0; to: 0.0; duration: 150; easing.type: Easing.InQuad } }
 
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: qsTr("Input");
                     onClicked: {
-                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/settings/editor.sh " + Quickshell.env("HOME") + "/.config/hypr/input.lua"])
+                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/settings/editor.sh " + Quickshell.env("HOME") + "/.config/hypr/input.lua"])
                     }
                 }
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: qsTr("Gestures");
                     onClicked: {
-                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/settings/editor.sh " + Quickshell.env("HOME") + "/.config/hypr/gestures.lua"])
+                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/settings/editor.sh " + Quickshell.env("HOME") + "/.config/hypr/gestures.lua"])
                     }
                 }
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: qsTr("Monitors");
-                    onClicked: { 
-                        Quickshell.execDetached(["nwg-displays"]) 
+                    onClicked: {
+                        Quickshell.execDetached(["nwg-displays"])
                     }
                 }
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: qsTr("Network");
-                    onClicked: { 
-                        Quickshell.execDetached(["kitty", "--class", "dotfiles-floating", "-e", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-network"])
+                    onClicked: {
+                        Quickshell.execDetached(["kitty", "--class", "dotfiles-floating", "-e", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-network"])
                     }
-                }    
-                ML4WMenuItem { 
+                }
+                SAL1EMenuItem {
                     text: qsTr("Bluetooth");
-                    onClicked: { 
+                    onClicked: {
                         Quickshell.execDetached(["blueman-manager"])
                     }
                 }
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: qsTr("Wallpaper");
-                    onClicked: { 
-                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-wallpaper-app"])
+                    onClicked: {
+                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-wallpaper-app"])
                     }
                 }
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: qsTr("Theme");
-                    onClicked: { 
+                    onClicked: {
                         Quickshell.execDetached(["nwg-look"])
                     }
                 }
-                ML4WMenuSeparator {}
-                ML4WMenuItem { 
+                SAL1EMenuSeparator {}
+                SAL1EMenuItem {
                     text: qsTr("Sidebar");
                     onClicked: {
                         Quickshell.execDetached(["qs", "ipc", "call", "sidebar", "toggle"])
                     }
                 }
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: qsTr("Dotfiles Settings");
                     onClicked: {
-                        Quickshell.execDetached(["qs", "-p", Quickshell.env("HOME") + "/.local/share/ml4w-dotfiles-settings/quickshell", "ipc", "call", "settings", "toggle"])
+                        Quickshell.execDetached(["qs", "-p", Quickshell.env("HOME") + "/.local/share/sal1e-dotfiles-settings/quickshell", "ipc", "call", "settings", "toggle"])
                     }
                 }
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: root.isHyprlandSettingsInstalled ? qsTr("HyprMod") : qsTr("Install HyprMod")
-                    onClicked: { 
+                    onClicked: {
                         if (root.isHyprlandSettingsInstalled) {
                             Quickshell.execDetached(["hyprmod"])
                         } else {
-                            Quickshell.execDetached(["kitty", "--class", "dotfiles-floating", "-e", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-install-hyprmod"])
+                            Quickshell.execDetached(["kitty", "--class", "dotfiles-floating", "-e", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-install-hyprmod"])
                         }
                     }
                 }
@@ -201,55 +201,55 @@ FloatingWindow {
                 font.family: Theme.fontFamily
                 font.pixelSize: 14
                 padding:8
-                
+
                 enter: Transition { NumberAnimation { property: "opacity"; from: 0.0; to: 1.0; duration: 200; easing.type: Easing.OutQuad } }
                 exit: Transition { NumberAnimation { property: "opacity"; from: 1.0; to: 0.0; duration: 150; easing.type: Easing.InQuad } }
 
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: qsTr("Display Manager");
-                    onClicked: { 
-                        Quickshell.execDetached(["kitty", "--class", "dotfiles-floating", "-e", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-install-sddm"]) 
+                    onClicked: {
+                        Quickshell.execDetached(["kitty", "--class", "dotfiles-floating", "-e", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-install-sddm"])
                     }
                 }
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: qsTr("Network Manager Applet");
-                    onClicked: { 
-                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-toggle-nmapplet"])
+                    onClicked: {
+                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-toggle-nmapplet"])
                     }
                 }
-                ML4WMenuItem { 
+                SAL1EMenuItem {
                     text: qsTr("Change Shell");
-                    onClicked: { 
-                        Quickshell.execDetached(["kitty", "--class", "dotfiles-floating", "-e", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-change-shell"])
+                    onClicked: {
+                        Quickshell.execDetached(["kitty", "--class", "dotfiles-floating", "-e", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-change-shell"])
                     }
                 }
-                ML4WMenuItem { 
-                    text: qsTr("System Info") 
-                    onClicked: { 
-                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-hyprsysteminfo"])
+                SAL1EMenuItem {
+                    text: qsTr("System Info")
+                    onClicked: {
+                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-hyprsysteminfo"])
                     }
                 }
-                ML4WMenuItem { 
-                    text: qsTr("Open .mydotfiles Folder") 
-                    onClicked: { 
+                SAL1EMenuItem {
+                    text: qsTr("Open .mydotfiles Folder")
+                    onClicked: {
                         // Opens the dotfiles folder in the filemanager
                         // configured in the dotfiles settings.
-                        Quickshell.execDetached(["bash", "-c", "$(cat ~/.config/ml4w/settings/filemanager) ~/.mydotfiles"])
+                        Quickshell.execDetached(["bash", "-c", "$(cat ~/.config/sal1e/settings/filemanager) ~/.mydotfiles"])
                     }
                 }
-                ML4WMenuItem { 
-                    text: qsTr("Open Backup Folder") 
-                    onClicked: { 
+                SAL1EMenuItem {
+                    text: qsTr("Open Backup Folder")
+                    onClicked: {
                         // Opens the dotfiles backup folder in the filemanager
                         // configured in the dotfiles settings.
-                        Quickshell.execDetached(["bash", "-c", "$(cat ~/.config/ml4w/settings/filemanager) ~/.mydotfiles/backups"])
+                        Quickshell.execDetached(["bash", "-c", "$(cat ~/.config/sal1e/settings/filemanager) ~/.mydotfiles/backups"])
                     }
                 }
-                ML4WMenuSeparator {}
-                ML4WMenuItem { 
-                    text: qsTr("Exit Hyprland") 
+                SAL1EMenuSeparator {}
+                SAL1EMenuItem {
+                    text: qsTr("Exit Hyprland")
                     onClicked: {
-                        Quickshell.execDetached(["bash", "-c", "ml4w-powermenu toggle"])
+                        Quickshell.execDetached(["bash", "-c", "sal1e-powermenu toggle"])
                     }
                 }
 
@@ -268,38 +268,38 @@ FloatingWindow {
                 font.family: Theme.fontFamily
                 font.pixelSize: 14
                 padding:8
-                
+
                 enter: Transition { NumberAnimation { property: "opacity"; from: 0.0; to: 1.0; duration: 200; easing.type: Easing.OutQuad } }
                 exit: Transition { NumberAnimation { property: "opacity"; from: 1.0; to: 0.0; duration: 150; easing.type: Easing.InQuad } }
 
-                ML4WMenuItem { text: qsTr("ML4W OS Homepage"); onClicked: { 
-                    Quickshell.execDetached(["xdg-open", "https://ml4w.com/os/"])
+                SAL1EMenuItem { text: qsTr("SAL1E OS Homepage"); onClicked: {
+                    Quickshell.execDetached(["xdg-open", "https://sal1e.com/os/"])
                     }
                 }
-                ML4WMenuItem { text: qsTr("Dotfiles GitHub"); onClicked: { 
-                    Quickshell.execDetached(["xdg-open", "https://github.com/ShariqueSalie/ss-dotfiles"]) 
-                    } 
+                SAL1EMenuItem { text: qsTr("Dotfiles GitHub"); onClicked: {
+                    Quickshell.execDetached(["xdg-open", "https://github.com/ShariqueSalie/ss-dotfiles"])
+                    }
                 }
-                ML4WMenuItem { text: qsTr("Dotfiles Commits"); onClicked: { 
-                    Quickshell.execDetached(["xdg-open", "https://github.com/ShariqueSalie/ss-dotfiles/commits/main"]) 
-                    } 
+                SAL1EMenuItem { text: qsTr("Dotfiles Commits"); onClicked: {
+                    Quickshell.execDetached(["xdg-open", "https://github.com/ShariqueSalie/ss-dotfiles/commits/main"])
+                    }
                 }
-                ML4WMenuItem { text: qsTr("ML4W YouTube Channel"); onClicked: { 
-                    Quickshell.execDetached(["xdg-open", "https://www.youtube.com/channel/UC0sUzmZ0CHvVCVrpRfGKZfw"]) 
-                    } 
+                SAL1EMenuItem { text: qsTr("SAL1E YouTube Channel"); onClicked: {
+                    Quickshell.execDetached(["xdg-open", "https://www.youtube.com/channel/UC0sUzmZ0CHvVCVrpRfGKZfw"])
+                    }
                 }
-                ML4WMenuItem { text: qsTr("Get more Wallpapers"); onClicked: { 
-                    Quickshell.execDetached(["xdg-open", "https://github.com/mylinuxforwork/wallpaper"]) 
-                    } 
+                SAL1EMenuItem { text: qsTr("Get more Wallpapers"); onClicked: {
+                    Quickshell.execDetached(["xdg-open", "https://github.com/ShariqueSalie/ss-dotfiles/tree/main/dotfiles/.config/sal1e/wallpapers"])
+                    }
                 }
-                ML4WMenuSeparator {}
-                ML4WMenuItem { text: qsTr("Hyprland Homepage"); onClicked: { 
-                    Quickshell.execDetached(["xdg-open", "https://hypr.land"]) 
-                    } 
+                SAL1EMenuSeparator {}
+                SAL1EMenuItem { text: qsTr("Hyprland Homepage"); onClicked: {
+                    Quickshell.execDetached(["xdg-open", "https://hypr.land"])
+                    }
                 }
-                ML4WMenuItem { text: qsTr("Hyprland Wiki"); onClicked: { 
-                    Quickshell.execDetached(["xdg-open", "https://wiki.hypr.land"]) 
-                    } 
+                SAL1EMenuItem { text: qsTr("Hyprland Wiki"); onClicked: {
+                    Quickshell.execDetached(["xdg-open", "https://wiki.hypr.land"])
+                    }
                 }
 
                 background: Rectangle {
@@ -341,7 +341,7 @@ FloatingWindow {
                 anchors.margins: 10
                 spacing: 10
 
-                // --- MAIN HERO SECTION --- 
+                // --- MAIN HERO SECTION ---
                 ColumnLayout {
                     Layout.alignment: Qt.AlignHCenter
                     spacing: 5
@@ -392,7 +392,7 @@ FloatingWindow {
                         Button {
                             text: "Dotfiles Settings"
                             onClicked: {
-                                Quickshell.execDetached(["qs", "-p", Quickshell.env("HOME") + "/.local/share/ml4w-dotfiles-settings/quickshell", "ipc", "call", "settings", "toggle"])
+                                Quickshell.execDetached(["qs", "-p", Quickshell.env("HOME") + "/.local/share/sal1e-dotfiles-settings/quickshell", "ipc", "call", "settings", "toggle"])
                             }
                             background: Rectangle {
                                 color: "transparent"
@@ -410,8 +410,8 @@ FloatingWindow {
                         // --- VISIBILITY BOUND TO GUARD PROPERTY ---
                         Button {
                             text: "HyprMod"
-                            visible: root.isHyprlandSettingsInstalled 
-                            
+                            visible: root.isHyprlandSettingsInstalled
+
                             onClicked: {
                                 Quickshell.execDetached(["hyprmod"])
                             }
@@ -447,10 +447,10 @@ FloatingWindow {
                             ListElement { keys: "Super + W"; desc: "to open the wallpaper carousel" }
                             ListElement { keys: "Super + CTRL + W"; desc: "to set a wallpaper" }
                         }
-                        
+
                         delegate: RowLayout {
                             spacing: 15
-                            
+
                             Text {
                                 text: model.keys
                                 color: Theme.primary
@@ -460,7 +460,7 @@ FloatingWindow {
                                 Layout.preferredWidth: 120
                                 horizontalAlignment: Text.AlignRight
                             }
-                            
+
                             Text {
                                 text: model.desc
                                 color: Theme.on_background
@@ -480,7 +480,7 @@ FloatingWindow {
                             text: "Input"
 
                             onClicked: {
-                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/settings/editor.sh " + Quickshell.env("HOME") + "/.config/hypr/input.lua"])
+                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/settings/editor.sh " + Quickshell.env("HOME") + "/.config/hypr/input.lua"])
                             }
 
                             background: Rectangle {
@@ -537,8 +537,8 @@ FloatingWindow {
                         }
                     }
                 }
-                
-                Item { Layout.fillHeight: true } 
+
+                Item { Layout.fillHeight: true }
 
                 // ==========================================
                 // BOTTOM BAR
@@ -576,7 +576,7 @@ FloatingWindow {
                     // --- NEW TOGGLE BUTTON (Left Side) ---
                     Button {
                         text: "Toggle Tiling/Floating"
-                        
+
                         // Styled to be slightly smaller and compact
                         background: Rectangle {
                             color: "transparent"
@@ -584,7 +584,7 @@ FloatingWindow {
                             border.width: 1
                             radius: 6
                         }
-                        
+
                         contentItem: Text {
                             text: parent.text
                             font.family: Theme.fontFamily
@@ -596,7 +596,7 @@ FloatingWindow {
                             leftPadding: 10
                             rightPadding: 10
                         }
-                        
+
                         onClicked: {
                             // Hyprland with Lua dispatchers ignores the plain
                             // "togglefloating" string, so branch on usingLua the
@@ -621,22 +621,22 @@ FloatingWindow {
                     Switch {
                         id: autostartSwitch
                         Layout.alignment: Qt.AlignVCenter
-                        
+
                         implicitWidth: 48
                         implicitHeight: 26
 
                         property bool ready: false
 
                         Process {
-                            command: ["bash", "-c", "test -f ~/.cache/ml4w-welcome-autostart && echo exists || echo missing"]
+                            command: ["bash", "-c", "test -f ~/.cache/sal1e-welcome-autostart && echo exists || echo missing"]
                             running: root.visible
                             stdout: StdioCollector {
                                 onStreamFinished: {
                                     let output = this.text.trim()
                                     if (output === "exists") {
-                                        autostartSwitch.checked = false 
+                                        autostartSwitch.checked = false
                                     } else if (output === "missing") {
-                                        autostartSwitch.checked = true  
+                                        autostartSwitch.checked = true
                                     }
                                     autostartSwitch.ready = true
                                 }
@@ -647,7 +647,7 @@ FloatingWindow {
                             implicitWidth: 48
                             implicitHeight: 26
                             radius: 13
-                            
+
                             color: autostartSwitch.checked ? Theme.primary : Theme.background
                             border.color: Theme.primary
                             border.width: 1
@@ -656,7 +656,7 @@ FloatingWindow {
                                 x: autostartSwitch.checked ? parent.width - width - 2 : 2
                                 y: 2
                                 width: 22
-                                height: 22 
+                                height: 22
                                 radius: 11
                                 color: autostartSwitch.checked ? Theme.background : Theme.on_primary
                                 Behavior on x { NumberAnimation { duration: 150 } }
@@ -666,13 +666,13 @@ FloatingWindow {
                         onClicked: {
                             if (!ready) return;
                             if (checked) {
-                                Quickshell.execDetached(["rm", "-f", Quickshell.env("HOME") + "/.cache/ml4w-welcome-autostart"])
+                                Quickshell.execDetached(["rm", "-f", Quickshell.env("HOME") + "/.cache/sal1e-welcome-autostart"])
                             } else {
-                                Quickshell.execDetached(["touch", Quickshell.env("HOME") + "/.cache/ml4w-welcome-autostart"])
+                                Quickshell.execDetached(["touch", Quickshell.env("HOME") + "/.cache/sal1e-welcome-autostart"])
                             }
                         }
                     }
-                }                
+                }
             }
         }
     }

@@ -95,7 +95,7 @@ PanelWindow {
     }
 
     Process {
-        command: ["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-command-exists hyprmod"]
+        command: ["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-command-exists hyprmod"]
         running: root.visible
 
         stdout: StdioCollector {
@@ -107,7 +107,7 @@ PanelWindow {
     }
 
     Process {
-        command: ["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-command-exists hyprsunset"]
+        command: ["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-command-exists hyprsunset"]
         running: root.visible
 
         stdout: StdioCollector {
@@ -118,7 +118,7 @@ PanelWindow {
     }
 
     // --- REUSABLE COMPONENTS ---
-    component ML4WMenuItem: MenuItem {
+    component SAL1EMenuItem: MenuItem {
         id: control
         contentItem: Text {
             text: control.text
@@ -135,7 +135,7 @@ PanelWindow {
         }
     }
 
-    component ML4WButton: Button {
+    component SAL1EButton: Button {
         Layout.fillWidth: true
         background: Rectangle {
             color: "transparent"
@@ -154,7 +154,7 @@ PanelWindow {
         }
     }
 
-    component ML4WSwitch: Switch {
+    component SAL1ESwitch: Switch {
         Layout.alignment: Qt.AlignVCenter
         implicitWidth: 48
         implicitHeight: 26
@@ -277,7 +277,7 @@ PanelWindow {
                 ActionIcon {
                     iconSrc: "../shared/icons/darklight.svg"
                     onClicked: {
-                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-toggle-theme"])
+                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-toggle-theme"])
                     }
                 }
 
@@ -285,7 +285,7 @@ PanelWindow {
                     iconSrc: "../shared/icons/picker.svg"
                     onClicked: {
                         root.isOpen = false
-                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/settings/hyprpicker.sh"])
+                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/settings/hyprpicker.sh"])
                     }
                 }
 
@@ -299,7 +299,7 @@ PanelWindow {
 
                 Item { Layout.fillWidth: true }
 
-                ML4WButton {
+                SAL1EButton {
                     text: "Keybinds"
                     Layout.fillWidth: false
                     onClicked: {
@@ -316,22 +316,22 @@ PanelWindow {
                 Layout.fillWidth: true
                 spacing: 10
 
-                ML4WButton {
+                SAL1EButton {
                     text: "Welcome"
                     onClicked: {
                         root.isOpen = false
                         Quickshell.execDetached(["bash", "-c", "qs ipc call welcome toggle"])
                     }
                 }
-                ML4WButton {
+                SAL1EButton {
                     text: "Settings"
                     onClicked: {
                         root.isOpen = false
-                        // Quickshell.execDetached(["kitty", "--class", "dotfiles-floating", "-e", "ml4w-dotfiles-settings", "com.ml4w.dotfiles"])
-                        Quickshell.execDetached(["bash", "-c", "qs -p " + Quickshell.env("HOME") + "/.local/share/ml4w-dotfiles-settings/quickshell ipc call settings toggle"])
+                        // Quickshell.execDetached(["kitty", "--class", "dotfiles-floating", "-e", "sal1e-dotfiles-settings", "com.sal1e.dotfiles"])
+                        Quickshell.execDetached(["bash", "-c", "qs -p " + Quickshell.env("HOME") + "/.local/share/sal1e-dotfiles-settings/quickshell ipc call settings toggle"])
                     }
                 }
-                ML4WButton {
+                SAL1EButton {
                     text: "HyprMod"
                     visible: root.isHyprlandSettingsInstalled
                     onClicked: {
@@ -545,7 +545,7 @@ PanelWindow {
                                 font.pixelSize: 16
                             }
                             Item { Layout.fillWidth: true }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: hyprsunsetSwitch
                                 property bool ready: false
                                 // The running process is the only state there is.
@@ -610,14 +610,14 @@ PanelWindow {
                                     iconSrc: "../shared/icons/carousel.svg"
                                     onClicked: {
                                         root.isOpen = false
-                                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-wallpaper-app --carousel"])
+                                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-wallpaper-app --carousel"])
                                     }
                                 }
                                 ActionIcon {
                                     iconSrc: "../shared/icons/wallpaper.svg"
                                     onClicked: {
                                         root.isOpen = false
-                                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-wallpaper-app"])
+                                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-wallpaper-app"])
                                     }
                                 }
                             }
@@ -637,17 +637,17 @@ PanelWindow {
                                         padding: 8
 
                                         background: Rectangle { color: Theme.background; border.color: Theme.primary; border.width: 1; radius: 8 }
-                                        ML4WMenuItem { text: "Set GTK Theme"; onClicked: {
+                                        SAL1EMenuItem { text: "Set GTK Theme"; onClicked: {
                                                 root.isOpen = false
                                                 Quickshell.execDetached(["nwg-look"])
                                             }
                                         }
-                                        ML4WMenuItem { text: "Set QT Theme"; onClicked: {
+                                        SAL1EMenuItem { text: "Set QT Theme"; onClicked: {
                                                 root.isOpen = false
                                                 Quickshell.execDetached(["qt6ct"])
                                             }
                                         }
-                                        ML4WMenuItem { text: "Refresh GTK Theme"; onClicked: {
+                                        SAL1EMenuItem { text: "Refresh GTK Theme"; onClicked: {
                                                 root.isOpen = false
                                                 Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/hypr/scripts/gtk.sh"])
                                             }
@@ -724,18 +724,18 @@ PanelWindow {
 
                             // --- BLUR ---
                             // Blur behind the Quickshell surfaces (Hyprland
-                            // layer rule in hypr/conf/ml4w.lua), persisted to
-                            // ~/.config/ml4w/settings/quickshell-blur by
-                            // ml4w-quickshell-blur (missing = on).
+                            // layer rule in hypr/conf/sal1e.lua), persisted to
+                            // ~/.config/sal1e/settings/quickshell-blur by
+                            // sal1e-quickshell-blur (missing = on).
                             RowLayout {
                                 Layout.fillWidth: true
                                 Text { text: "Blur"; color: Theme.primary; font.family: Theme.fontFamily; font.pixelSize: 16 }
                                 Item { Layout.fillWidth: true }
-                                ML4WSwitch {
+                                SAL1ESwitch {
                                     id: blurSwitch
                                     property bool ready: false
                                     Process {
-                                        command: ["bash", "-c", "b=$(tr -d '[:space:]' < ~/.config/ml4w/settings/quickshell-blur 2>/dev/null); [ \"$b\" = off ] && echo 0 || echo 1"]
+                                        command: ["bash", "-c", "b=$(tr -d '[:space:]' < ~/.config/sal1e/settings/quickshell-blur 2>/dev/null); [ \"$b\" = off ] && echo 0 || echo 1"]
                                         running: root.isOpen
                                         stdout: StdioCollector {
                                             onStreamFinished: {
@@ -746,7 +746,7 @@ PanelWindow {
                                     }
                                     onClicked: {
                                         if (!ready) return;
-                                        Quickshell.execDetached(["bash", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-quickshell-blur", checked ? "on" : "off"])
+                                        Quickshell.execDetached(["bash", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-quickshell-blur", checked ? "on" : "off"])
                                     }
                                 }
                                 Item { implicitWidth: 28 }
@@ -755,13 +755,13 @@ PanelWindow {
                             // --- TRANSPARENT BORDER ---
                             // On: the border of the Quickshell surfaces follows
                             // the Opacity slider. Off: it stays at 80%. Stored
-                            // in ~/.config/ml4w/settings/quickshell-transparent-border
+                            // in ~/.config/sal1e/settings/quickshell-transparent-border
                             // (missing = on) through Theme.
                             RowLayout {
                                 Layout.fillWidth: true
                                 Text { text: "Transparent Border"; color: Theme.primary; font.family: Theme.fontFamily; font.pixelSize: 16 }
                                 Item { Layout.fillWidth: true }
-                                ML4WSwitch {
+                                SAL1ESwitch {
                                     checked: Theme.transparentBorder
                                     onClicked: Theme.saveTransparentBorder(checked)
                                 }
@@ -784,8 +784,8 @@ PanelWindow {
                         visible: root.widgetsExpanded
 
                         // --- STATUS BAR ENGINE ---
-                        // Select which bar ML4W OS uses. The choice is persisted to
-                        // ~/.config/ml4w/settings/statusbar (read by everything else
+                        // Select which bar SAL1E OS uses. The choice is persisted to
+                        // ~/.config/sal1e/settings/statusbar (read by everything else
                         // here and by the toggle/reload scripts). On = Quickshell,
                         // Off = Waybar. Flipping it also applies the change live:
                         // it shows the selected bar and hides the other.
@@ -801,12 +801,12 @@ PanelWindow {
                                 font.pixelSize: 14
                                 Layout.rightMargin: 8
                             }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: engineSwitch
                                 property bool ready: false
                                 // Read the configured engine (defaults to waybar).
                                 Process {
-                                    command: ["bash", "-c", "sb=$(tr -d '[:space:]' < ~/.config/ml4w/settings/statusbar 2>/dev/null); [ \"$sb\" = quickshell ] && echo 1 || echo 0"]
+                                    command: ["bash", "-c", "sb=$(tr -d '[:space:]' < ~/.config/sal1e/settings/statusbar 2>/dev/null); [ \"$sb\" = quickshell ] && echo 1 || echo 0"]
                                     running: root.isOpen
                                     stdout: StdioCollector {
                                         onStreamFinished: {
@@ -820,8 +820,8 @@ PanelWindow {
                                     // Persist the selection, then apply it live:
                                     // enable the chosen bar and disable the other.
                                     let cmd = checked
-                                        ? "echo quickshell > ~/.config/ml4w/settings/statusbar; qs ipc call statusbar enable; touch ~/.config/ml4w/settings/waybar-disabled; " + Quickshell.env("HOME") + "/.config/waybar/launch.sh"
-                                        : "echo waybar > ~/.config/ml4w/settings/statusbar; rm -f ~/.config/ml4w/settings/waybar-disabled; " + Quickshell.env("HOME") + "/.config/waybar/launch.sh; qs ipc call statusbar disable"
+                                        ? "echo quickshell > ~/.config/sal1e/settings/statusbar; qs ipc call statusbar enable; touch ~/.config/sal1e/settings/waybar-disabled; " + Quickshell.env("HOME") + "/.config/waybar/launch.sh"
+                                        : "echo waybar > ~/.config/sal1e/settings/statusbar; rm -f ~/.config/sal1e/settings/waybar-disabled; " + Quickshell.env("HOME") + "/.config/waybar/launch.sh; qs ipc call statusbar disable"
                                     console.log("Status Bar Engine cmd: " + cmd)
                                     Quickshell.execDetached(["bash", "-c", cmd])
                                 }
@@ -830,15 +830,15 @@ PanelWindow {
                         }
 
                         // --- STATUS BAR ---
-                        // Single toggle for whichever bar ML4W OS is configured to
-                        // use (read from ~/.config/ml4w/settings/statusbar): either
+                        // Single toggle for whichever bar SAL1E OS is configured to
+                        // use (read from ~/.config/sal1e/settings/statusbar): either
                         // waybar or the quickshell statusbar. The scripts handle the
                         // per-bar specifics; this row only reflects/flips the state.
                         RowLayout {
                             Layout.fillWidth: true
                             Text { text: "Status Bar"; color: Theme.primary; font.family: Theme.fontFamily; font.pixelSize: 16 }
                             Item { Layout.fillWidth: true }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: statusbarSwitch
                                 property bool ready: false
                                 property string activeBar: "waybar"
@@ -848,7 +848,7 @@ PanelWindow {
                                 // waybar the presence of the waybar-disabled marker.
                                 Process {
                                     id: statusbarStateProc
-                                    command: ["bash", "-c", "sb=$(tr -d '[:space:]' < ~/.config/ml4w/settings/statusbar 2>/dev/null); [ -n \"$sb\" ] || sb=waybar; if [ \"$sb\" = quickshell ]; then grep -q '\"enabled\"[[:space:]]*:[[:space:]]*false' ~/.config/ml4w-statusbar/config.json 2>/dev/null && s=0 || s=1; else test -f ~/.config/ml4w/settings/waybar-disabled && s=0 || s=1; fi; echo \"$sb $s\""]
+                                    command: ["bash", "-c", "sb=$(tr -d '[:space:]' < ~/.config/sal1e/settings/statusbar 2>/dev/null); [ -n \"$sb\" ] || sb=waybar; if [ \"$sb\" = quickshell ]; then grep -q '\"enabled\"[[:space:]]*:[[:space:]]*false' ~/.config/sal1e-statusbar/config.json 2>/dev/null && s=0 || s=1; else test -f ~/.config/sal1e/settings/waybar-disabled && s=0 || s=1; fi; echo \"$sb $s\""]
                                     stdout: StdioCollector {
                                         onStreamFinished: {
                                             let parts = this.text.trim().split(" ")
@@ -878,8 +878,8 @@ PanelWindow {
                                     let cmd = activeBar === "quickshell"
                                         ? (checked ? "qs ipc call statusbar enable"
                                                    : "qs ipc call statusbar disable")
-                                        : (checked ? "rm -f ~/.config/ml4w/settings/waybar-disabled; " + Quickshell.env("HOME") + "/.config/waybar/launch.sh"
-                                                   : "touch ~/.config/ml4w/settings/waybar-disabled; " + Quickshell.env("HOME") + "/.config/waybar/launch.sh")
+                                        : (checked ? "rm -f ~/.config/sal1e/settings/waybar-disabled; " + Quickshell.env("HOME") + "/.config/waybar/launch.sh"
+                                                   : "touch ~/.config/sal1e/settings/waybar-disabled; " + Quickshell.env("HOME") + "/.config/waybar/launch.sh")
                                     console.log("Status Bar cmd: " + cmd)
                                     Quickshell.execDetached(["bash", "-c", cmd])
                                 }
@@ -894,13 +894,13 @@ PanelWindow {
                                     padding: 8
 
                                     background: Rectangle { color: Theme.background; border.color: Theme.primary; border.width: 1; radius: 8 }
-                                    ML4WMenuItem { text: "Reload Status Bar"; onClicked: {
+                                    SAL1EMenuItem { text: "Reload Status Bar"; onClicked: {
                                             // Reads the settings file and reloads the
                                             // matching bar.
-                                            Quickshell.execDetached(["bash", "-c", "~/.config/ml4w/scripts/ml4w-reload-statusbar"])
+                                            Quickshell.execDetached(["bash", "-c", "~/.config/sal1e/scripts/sal1e-reload-statusbar"])
                                         }
                                     }
-                                    ML4WMenuItem {
+                                    SAL1EMenuItem {
                                         text: "Select Waybar Theme"
                                         visible: statusbarSwitch.activeBar === "waybar"
                                         height: visible ? implicitHeight : 0
@@ -908,16 +908,16 @@ PanelWindow {
                                             Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/waybar/themeswitcher.sh"])
                                         }
                                     }
-                                    ML4WMenuItem {
+                                    SAL1EMenuItem {
                                         text: "Edit Quicklinks"
                                         visible: statusbarSwitch.activeBar === "waybar"
                                         height: visible ? implicitHeight : 0
                                         onClicked: {
                                             root.isOpen = false
-                                            Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/settings/editor.sh " + Quickshell.env("HOME") + "/.config/ml4w/settings/waybar-quicklinks.json"])
+                                            Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/settings/editor.sh " + Quickshell.env("HOME") + "/.config/sal1e/settings/waybar-quicklinks.json"])
                                         }
                                     }
-                                    ML4WMenuItem {
+                                    SAL1EMenuItem {
                                         text: "Edit configuration"
                                         // The statusbar's own settings file, created
                                         // on its first start, is meant to be edited
@@ -926,7 +926,7 @@ PanelWindow {
                                         height: visible ? implicitHeight : 0
                                         onClicked: {
                                             root.isOpen = false
-                                            Quickshell.execDetached(["bash", "-c", "~/.config/ml4w/settings/editor.sh ~/.config/ml4w-statusbar/config.json"])
+                                            Quickshell.execDetached(["bash", "-c", "~/.config/sal1e/settings/editor.sh ~/.config/sal1e-statusbar/config.json"])
                                         }
                                     }
                                 }
@@ -938,7 +938,7 @@ PanelWindow {
                             Layout.fillWidth: true
                             Text { text: "Statusbar Expanded"; color: Theme.primary; font.family: Theme.fontFamily; font.pixelSize: 16 }
                             Item { Layout.fillWidth: true }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: statusbarExpandedSwitch
                                 property bool ready: false
                                 // Read the current state from the "alwaysExpanded" flag
@@ -947,7 +947,7 @@ PanelWindow {
                                 // on, matching the statusbar's own default — the file
                                 // starts out empty and only carries what was changed.
                                 Process {
-                                    command: ["bash", "-c", "grep -q '\"alwaysExpanded\"[[:space:]]*:[[:space:]]*false' ~/.config/ml4w-statusbar/config.json 2>/dev/null && echo 0 || echo 1"]
+                                    command: ["bash", "-c", "grep -q '\"alwaysExpanded\"[[:space:]]*:[[:space:]]*false' ~/.config/sal1e-statusbar/config.json 2>/dev/null && echo 0 || echo 1"]
                                     running: root.isOpen
                                     stdout: StdioCollector {
                                         onStreamFinished: {
@@ -977,7 +977,7 @@ PanelWindow {
                             Layout.fillWidth: true
                             Text { text: "Statusbar Autohide"; color: Theme.primary; font.family: Theme.fontFamily; font.pixelSize: 16 }
                             Item { Layout.fillWidth: true }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: statusbarAutohideSwitch
                                 property bool ready: false
                                 // Read the current state from the "autohide" flag in
@@ -985,7 +985,7 @@ PanelWindow {
                                 // counts as off, matching the statusbar's own default.
                                 Process {
                                     id: statusbarAutohideProc
-                                    command: ["bash", "-c", "grep -q '\"autohide\"[[:space:]]*:[[:space:]]*true' ~/.config/ml4w-statusbar/config.json 2>/dev/null && echo 1 || echo 0"]
+                                    command: ["bash", "-c", "grep -q '\"autohide\"[[:space:]]*:[[:space:]]*true' ~/.config/sal1e-statusbar/config.json 2>/dev/null && echo 1 || echo 0"]
                                     stdout: StdioCollector {
                                         onStreamFinished: {
                                             console.log("Test for Statusbar Autohide: " + this.text.trim())
@@ -1024,7 +1024,7 @@ PanelWindow {
                             Layout.fillWidth: true
                             Text { text: "Dock"; color: Theme.primary; font.family: Theme.fontFamily; font.pixelSize: 16 }
                             Item { Layout.fillWidth: true }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: dockSwitch
                                 property bool ready: false
                                 // Read the current state from the "enabled" flag in
@@ -1032,7 +1032,7 @@ PanelWindow {
                                 // counts as on, matching the dock's own default.
                                 Process {
                                     id: dockStateProc
-                                    command: ["bash", "-c", "grep -q '\"enabled\"[[:space:]]*:[[:space:]]*false' ~/.config/ml4w-dock/config.json 2>/dev/null && echo 0 || echo 1"]
+                                    command: ["bash", "-c", "grep -q '\"enabled\"[[:space:]]*:[[:space:]]*false' ~/.config/sal1e-dock/config.json 2>/dev/null && echo 0 || echo 1"]
                                     stdout: StdioCollector {
                                         onStreamFinished: {
                                             console.log("Test for Dock: " + this.text.trim())
@@ -1058,8 +1058,8 @@ PanelWindow {
                                     // new state via IPC. `checked` already reflects
                                     // the post-click position.
                                     let ipcCmd = checked
-                                    ? "ml4w-dock enable"
-                                    : "ml4w-dock disable"
+                                    ? "sal1e-dock enable"
+                                    : "sal1e-dock disable"
                                     console.log("Dock cmd: " + ipcCmd)
                                     Quickshell.execDetached(["bash", "-c", ipcCmd])
                                 }
@@ -1074,29 +1074,29 @@ PanelWindow {
                                     padding: 8
 
                                     background: Rectangle { color: Theme.background; border.color: Theme.primary; border.width: 1; radius: 8 }
-                                    ML4WMenuItem { text: "Reload Dock"; onClicked: {
+                                    SAL1EMenuItem { text: "Reload Dock"; onClicked: {
                                             // Tells the running dock to re-read its
                                             // settings files and apply them live.
-                                            Quickshell.execDetached(["bash", "-c", "~/.config/ml4w/scripts/ml4w-reload-dock"])
+                                            Quickshell.execDetached(["bash", "-c", "~/.config/sal1e/scripts/sal1e-reload-dock"])
                                         }
                                     }
-                                    ML4WMenuItem {
+                                    SAL1EMenuItem {
                                         text: "Settings"
                                         // Opens the dock's own settings dialog
                                         // (autohide lives there now).
                                         onClicked: {
                                             root.isOpen = false
-                                            Quickshell.execDetached(["bash", "-c", "ml4w-dock settings"])
+                                            Quickshell.execDetached(["bash", "-c", "sal1e-dock settings"])
                                         }
                                     }
-                                    ML4WMenuItem {
+                                    SAL1EMenuItem {
                                         text: "Edit configuration"
                                         // The dock opens its own settings file in
                                         // dock.editorCommand (xdg-open without one),
                                         // the same as its menu's entry.
                                         onClicked: {
                                             root.isOpen = false
-                                            Quickshell.execDetached(["bash", "-c", "ml4w-dock edit"])
+                                            Quickshell.execDetached(["bash", "-c", "sal1e-dock edit"])
                                         }
                                     }
                                 }
@@ -1118,8 +1118,8 @@ PanelWindow {
                         visible: root.systemExpanded
 
                         // --- LAUNCHER ---
-                        // Select which launcher ML4W OS uses. The choice is persisted
-                        // to ~/.config/ml4w/settings/launcher (read by ml4w-launcher).
+                        // Select which launcher SAL1E OS uses. The choice is persisted
+                        // to ~/.config/sal1e/settings/launcher (read by sal1e-launcher).
                         // On = Walker, Off = Rofi.
                         RowLayout {
                             Layout.fillWidth: true
@@ -1133,12 +1133,12 @@ PanelWindow {
                                 font.pixelSize: 14
                                 Layout.rightMargin: 8
                             }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: launcherSwitch
                                 property bool ready: false
                                 // Read the configured launcher (defaults to rofi).
                                 Process {
-                                    command: ["bash", "-c", "l=$(tr -d '[:space:]' < ~/.config/ml4w/settings/launcher 2>/dev/null); [ \"$l\" = walker ] && echo 1 || echo 0"]
+                                    command: ["bash", "-c", "l=$(tr -d '[:space:]' < ~/.config/sal1e/settings/launcher 2>/dev/null); [ \"$l\" = walker ] && echo 1 || echo 0"]
                                     running: root.isOpen
                                     stdout: StdioCollector {
                                         onStreamFinished: {
@@ -1150,8 +1150,8 @@ PanelWindow {
                                 onClicked: {
                                     if (!ready) return;
                                     let cmd = checked
-                                        ? "echo walker > ~/.config/ml4w/settings/launcher"
-                                        : "echo rofi > ~/.config/ml4w/settings/launcher"
+                                        ? "echo walker > ~/.config/sal1e/settings/launcher"
+                                        : "echo rofi > ~/.config/sal1e/settings/launcher"
                                     console.log("Launcher cmd: " + cmd)
                                     Quickshell.execDetached(["bash", "-c", cmd])
                                 }
@@ -1161,7 +1161,7 @@ PanelWindow {
 
                         // --- WINDOW MODE ---
                         // Global window mode, persisted to
-                        // ~/.config/ml4w/settings/window-mode by ml4w-window-mode
+                        // ~/.config/sal1e/settings/window-mode by sal1e-window-mode
                         // (missing = tiling). On = Floating, Off = Tiling.
                         RowLayout {
                             Layout.fillWidth: true
@@ -1175,11 +1175,11 @@ PanelWindow {
                                 font.pixelSize: 14
                                 Layout.rightMargin: 8
                             }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: windowModeSwitch
                                 property bool ready: false
                                 Process {
-                                    command: ["bash", "-c", "m=$(tr -d '[:space:]' < ~/.config/ml4w/settings/window-mode 2>/dev/null); [ \"$m\" = floating ] && echo 1 || echo 0"]
+                                    command: ["bash", "-c", "m=$(tr -d '[:space:]' < ~/.config/sal1e/settings/window-mode 2>/dev/null); [ \"$m\" = floating ] && echo 1 || echo 0"]
                                     running: root.isOpen
                                     stdout: StdioCollector {
                                         onStreamFinished: {
@@ -1190,7 +1190,7 @@ PanelWindow {
                                 }
                                 onClicked: {
                                     if (!ready) return;
-                                    Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-window-mode " + (checked ? "floating" : "tiling")])
+                                    Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-window-mode " + (checked ? "floating" : "tiling")])
                                 }
                             }
                             Item { implicitWidth: 28 }
@@ -1201,11 +1201,11 @@ PanelWindow {
                             Layout.fillWidth: true
                             Text { text: "Gamemode"; color: Theme.primary; font.family: Theme.fontFamily; font.pixelSize: 16 }
                             Item { Layout.fillWidth: true }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: gamemodeSwitch
                                 property bool ready: false
                                 Process {
-                                    command: ["bash", "-c", "test -f ~/.config/ml4w/settings/gamemode-enabled && echo 0 || echo 1"]
+                                    command: ["bash", "-c", "test -f ~/.config/sal1e/settings/gamemode-enabled && echo 0 || echo 1"]
                                     running: root.isOpen
                                     stdout: StdioCollector {
                                         onStreamFinished: {
@@ -1228,7 +1228,7 @@ PanelWindow {
                             Layout.fillWidth: true
                             Text { text: "Hypridle"; color: Theme.primary; font.family: Theme.fontFamily; font.pixelSize: 16 }
                             Item { Layout.fillWidth: true }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: hypridleSwitch
                                 property bool ready: false
                                 // Purely a runtime toggle: hypridle is started by
@@ -1269,11 +1269,11 @@ PanelWindow {
                             Layout.fillWidth: true
                             Text { text: "Fastfetch"; color: Theme.primary; font.family: Theme.fontFamily; font.pixelSize: 16 }
                             Item { Layout.fillWidth: true }
-                            ML4WSwitch {
+                            SAL1ESwitch {
                                 id: fastfetchSwitch
                                 property bool ready: false
                                 Process {
-                                    command: ["bash", "-c", "test -f ~/.config/ml4w/settings/hide-fastfetch && echo 1 || echo 0"]
+                                    command: ["bash", "-c", "test -f ~/.config/sal1e/settings/hide-fastfetch && echo 1 || echo 0"]
                                     running: root.isOpen
                                     stdout: StdioCollector {
                                         onStreamFinished: {
@@ -1285,7 +1285,7 @@ PanelWindow {
                                 }
                                 onClicked: {
                                     if (!ready) return;
-                                    Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-toggle-fastfetch"])
+                                    Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-toggle-fastfetch"])
                                 }
                             }
                             Item { implicitWidth: 28 }

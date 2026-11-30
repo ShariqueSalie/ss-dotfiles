@@ -1,6 +1,6 @@
 import Quickshell
 import Quickshell.Wayland
-import Quickshell.Hyprland 
+import Quickshell.Hyprland
 import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
@@ -12,11 +12,11 @@ import qs.CustomTheme
 
 PanelWindow {
     id: root
-    
+
     // --- WAYLAND CONFIGURATION ---
     WlrLayershell.layer: WlrLayer.Overlay
     exclusionMode: WlrLayershell.Ignore
-    
+
     implicitWidth: 420 // 380 + 40
     color: "transparent"
 
@@ -27,7 +27,7 @@ PanelWindow {
         bottom: true
     }
 
-    margins { 
+    margins {
         top: 0
         bottom: 0
     }
@@ -56,15 +56,15 @@ PanelWindow {
     // --- ANIMATION LOGIC ---
     property bool isOpen: false
     visible: isOpen || slideAnim.running
-    
+
     margins { left: root.currentMargin }
-    property real currentMargin: isOpen ? 0 : -470 
+    property real currentMargin: isOpen ? 0 : -470
 
     Behavior on currentMargin {
         NumberAnimation {
             id: slideAnim
             duration: 250
-            easing.type: Easing.OutQuint 
+            easing.type: Easing.OutQuint
         }
     }
 
@@ -72,13 +72,13 @@ PanelWindow {
     IpcHandler {
         target: "wallpaper"
         function toggle(): void { root.isOpen = !root.isOpen }
-        function open(): void { root.isOpen = true }   
+        function open(): void { root.isOpen = true }
         function close(): void { root.isOpen = false }
         function isOpen(): bool { return root.isOpen }
     }
 
     property string defaultTransitionEffect: "simple"
-    property string transitionEffectSettingFile: Quickshell.env("HOME") + "/.config/ml4w/settings/wallpaper-transition-effect"
+    property string transitionEffectSettingFile: Quickshell.env("HOME") + "/.config/sal1e/settings/wallpaper-transition-effect"
     property var transitionEffects: ["simple", "left", "right", "top", "bottom", "center", "any", "random", "none"]
     property string transitionEffect: defaultTransitionEffect
 
@@ -120,13 +120,13 @@ PanelWindow {
     }
 
     // --- REUSABLE COMPONENTS ---
-    component ML4WMenuItem: MenuItem {
+    component SAL1EMenuItem: MenuItem {
         id: control
         contentItem: Text {
             text: control.text
             font.family: Theme.fontFamily
             font.pixelSize: 14
-            color: control.highlighted ? Theme.background : Theme.primary 
+            color: control.highlighted ? Theme.background : Theme.primary
             verticalAlignment: Text.AlignVCenter
         }
         background: Rectangle {
@@ -162,13 +162,13 @@ PanelWindow {
         }
     }
 
-    component ML4WComboBox: ComboBox {
-        id: ml4wComboBox
+    component SAL1EComboBox: ComboBox {
+        id: sal1eComboBox
         delegate: ItemDelegate {
             id: itemDelegate
-            width: ml4wComboBox.width
+            width: sal1eComboBox.width
             contentItem: Text {
-                text: ml4wComboBox.textRole ? (modelData[ml4wComboBox.textRole] ?? "") : modelData
+                text: sal1eComboBox.textRole ? (modelData[sal1eComboBox.textRole] ?? "") : modelData
                 color: itemDelegate.highlighted ? Theme.background : Theme.primary
                 font.family: Theme.fontFamily
                 font.pixelSize: 14
@@ -180,12 +180,12 @@ PanelWindow {
                 color: itemDelegate.highlighted ? Theme.primary : "transparent"
                 radius: 4
             }
-            highlighted: ml4wComboBox.highlightedIndex === index
+            highlighted: sal1eComboBox.highlightedIndex === index
         }
         contentItem: Text {
             leftPadding: 12
-            rightPadding: ml4wComboBox.indicator.width + 12
-            text: ml4wComboBox.displayText
+            rightPadding: sal1eComboBox.indicator.width + 12
+            text: sal1eComboBox.displayText
             font.family: Theme.fontFamily
             font.pixelSize: 14
             color: Theme.primary
@@ -195,8 +195,8 @@ PanelWindow {
         }
         indicator: Canvas {
             id: canvas
-            x: ml4wComboBox.width - width - 12
-            y: (ml4wComboBox.height - height) / 2
+            x: sal1eComboBox.width - width - 12
+            y: (sal1eComboBox.height - height) / 2
             width: 12
             height: 8
             contextType: "2d"
@@ -225,16 +225,16 @@ PanelWindow {
             radius: 10
         }
         popup: Popup {
-            y: ml4wComboBox.height + 2
-            width: ml4wComboBox.width
+            y: sal1eComboBox.height + 2
+            width: sal1eComboBox.width
             implicitHeight: contentItem.contentHeight > 250 ? 250 : contentItem.contentHeight
             padding: 4
 
             contentItem: ListView {
                 clip: true
                 implicitHeight: contentHeight
-                model: ml4wComboBox.popup.visible ? ml4wComboBox.delegateModel : null
-                currentIndex: ml4wComboBox.highlightedIndex
+                model: sal1eComboBox.popup.visible ? sal1eComboBox.delegateModel : null
+                currentIndex: sal1eComboBox.highlightedIndex
 
                 ScrollIndicator.vertical: ScrollIndicator { }
             }
@@ -247,14 +247,14 @@ PanelWindow {
         }
     }
 
-    component ML4WCheckBox : CheckBox {
-        id: ml4wCheckBox
+    component SAL1ECheckBox : CheckBox {
+        id: sal1eCheckBox
         spacing: 10
         indicator: Rectangle {
             implicitWidth: 18
             implicitHeight: 18
-            x: ml4wCheckBox.leftPadding
-            y: (ml4wCheckBox.height - height) / 2
+            x: sal1eCheckBox.leftPadding
+            y: (sal1eCheckBox.height - height) / 2
             radius: 4
             border.color: Theme.primary
             border.width: 1
@@ -264,16 +264,16 @@ PanelWindow {
                 height: 8
                 anchors.centerIn: parent
                 color: Theme.primary
-                visible: ml4wCheckBox.checked
+                visible: sal1eCheckBox.checked
             }
         }
         contentItem: Text {
-            text: ml4wCheckBox.text
+            text: sal1eCheckBox.text
             font.family: Theme.fontFamily
             color: Theme.primary
             font.pixelSize: 14
             verticalAlignment: Text.AlignVCenter
-            leftPadding: ml4wCheckBox.indicator.width + ml4wCheckBox.spacing
+            leftPadding: sal1eCheckBox.indicator.width + sal1eCheckBox.spacing
         }
     }
 
@@ -339,9 +339,9 @@ PanelWindow {
                     padding:8
                     Layout.fillWidth: true
                     horizontalAlignment: TextInput.AlignHCenter
-                    
+
                     // opacity: activeFocus || text.length > 0 ? 1.0 : 0.7
-                    
+
                     background: Rectangle {
                         anchors.fill: parent
                         color: Theme.background
@@ -355,53 +355,53 @@ PanelWindow {
                 IconButton {
                     iconSource: "../shared/icons/settings.svg"
                     onClicked: wallpaperMenu.open()
-                    
+
                     Menu {
                         id: wallpaperMenu
                         y: parent.height
-                        
+
                         implicitWidth: 220
                         padding: 8
-                        
-                        background: Rectangle { 
-                            color: Theme.background 
-                            border.color: Theme.primary 
-                            border.width: 1 
-                            radius: 8 
+
+                        background: Rectangle {
+                            color: Theme.background
+                            border.color: Theme.primary
+                            border.width: 1
+                            radius: 8
                         }
-                        
-                        ML4WMenuItem { 
+
+                        SAL1EMenuItem {
                             text: "Random Wallpaper"
                             onClicked: {
                                 root.isOpen = false
-                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-wallpaper --random"])
-                            } 
+                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-wallpaper --random"])
+                            }
                         }
-                        
-                        ML4WMenuItem { 
+
+                        SAL1EMenuItem {
                             text: "Wallpaper Effects"
                             onClicked: {
                                 root.isOpen = false
-                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-wallpaper-effects"])
-                            } 
+                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-wallpaper-effects"])
+                            }
                         }
 
-                        ML4WMenuItem { 
+                        SAL1EMenuItem {
                             text: "Clear Wallpaper Cache"
                             onClicked: {
                                 root.isOpen = false
-                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-clear-wallpaper-cache"])
-                            } 
+                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-clear-wallpaper-cache"])
+                            }
                         }
 
-                        ML4WMenuItem { 
+                        SAL1EMenuItem {
                             text: "Reload Images"
                             onClicked: {
                                 WallpaperService.reloadImages()
-                            } 
+                            }
                         }
 
-                        ML4WMenuItem {
+                        SAL1EMenuItem {
                             text: advancedSettingsLabel()
                             onClicked: {
                                 advancedOptions.visible = !advancedOptions.visible
@@ -477,7 +477,7 @@ PanelWindow {
                         Accessible.role: Accessible.StaticText
                     }
 
-                    ML4WComboBox {
+                    SAL1EComboBox {
                         id: transitionEffectComboBox
                         model: root.transitionEffects
                         currentIndex: root.transitionEffects.indexOf(root.transitionEffect)
@@ -504,7 +504,7 @@ PanelWindow {
                             Accessible.role: Accessible.StaticText
                         }
 
-                        ML4WComboBox {
+                        SAL1EComboBox {
                             id: outputMonitorSelector
                             model: monitorModel
                             textRole: "name"
@@ -537,7 +537,7 @@ PanelWindow {
                             Accessible.role: Accessible.StaticText
                         }
 
-                        ML4WComboBox {
+                        SAL1EComboBox {
                             id: wallpaperPositioningSelector
                             model: [
                                 "center",
@@ -553,7 +553,7 @@ PanelWindow {
                     }
                 }
 
-                ML4WCheckBox {
+                SAL1ECheckBox {
                     id: shouldUpdateTheming
                     checked: true
                     text: "Update theming from wallpaper"
@@ -564,11 +564,11 @@ PanelWindow {
                 }
             }
 
-            Rectangle { 
+            Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: 1
                 color: Theme.primary
-                opacity: 0.3 
+                opacity: 0.3
             }
 
             // --- ERROR MSG FOR EMPTY OR INVALID DIRECTORY ---
@@ -592,11 +592,11 @@ PanelWindow {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 clip: true
-                
+
                 // --- SCROLLING PERFORMANCE FIX ---
                 cacheBuffer: 3000
-                reuseItems: true 
-                
+                reuseItems: true
+
                 cellWidth: width / 2
                 cellHeight: cellWidth * 0.80
 
@@ -608,9 +608,9 @@ PanelWindow {
                     folder: "file://" + WallpaperService.wallpaperFolder
                     showDirs: false
                     caseSensitive: false
-                    
+
                     sortField: FolderListModel.Name
-                    
+
                     nameFilters: {
                         let s = searchInput.text.trim();
                         if (s === "") {
@@ -630,9 +630,9 @@ PanelWindow {
 
                     Rectangle {
                         anchors.fill: parent
-                        anchors.margins: 8 
-                        color: Theme.secondary 
-                        
+                        anchors.margins: 8
+                        color: Theme.secondary
+
                         border.color: mouseArea.containsMouse ? Theme.primary : "transparent"
                         border.width: 2
                         radius: 10
@@ -641,7 +641,7 @@ PanelWindow {
                         Rectangle {
                             id: contentMask
                             anchors.fill: parent
-                            anchors.margins: 2 
+                            anchors.margins: 2
                             radius: 8
                             visible: false
                         }
@@ -649,7 +649,7 @@ PanelWindow {
                         Item {
                             anchors.fill: parent
                             anchors.margins: 2
-                            
+
                             layer.enabled: true
                             layer.effect: OpacityMask {
                                 maskSource: contentMask
@@ -664,22 +664,22 @@ PanelWindow {
                             }
 
                             Image {
-                                id: thumbnail 
-                                anchors.fill: parent 
-                                source: "file://" + model.filePath 
+                                id: thumbnail
+                                anchors.fill: parent
+                                source: "file://" + model.filePath
                                 fillMode: Image.PreserveAspectCrop
                                 asynchronous: true
                                 sourceSize.width: 250
                                 sourceSize.height: 250
-                                
+
                                 opacity: status === Image.Ready ? 1.0 : 0.0
                                 Behavior on opacity {
-                                    NumberAnimation { 
-                                        duration: 350 
-                                        easing.type: Easing.OutCubic 
+                                    NumberAnimation {
+                                        duration: 350
+                                        easing.type: Easing.OutCubic
                                     }
                                 }
-                                
+
                                 onStatusChanged: {
                                     if (status === Image.Error) {
                                         console.log("Failed to load image at: " + source);
@@ -693,8 +693,8 @@ PanelWindow {
                                 anchors.left: parent.left
                                 anchors.right: parent.right
                                 height: 22
-                                color: "#aa000000" 
-                                
+                                color: "#aa000000"
+
                                 Text {
                                     anchors.centerIn: parent
                                     text: model.fileName
@@ -712,7 +712,7 @@ PanelWindow {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            
+
                             onClicked: {
                                 const args = []
                                 if (advancedOptions.visible) {

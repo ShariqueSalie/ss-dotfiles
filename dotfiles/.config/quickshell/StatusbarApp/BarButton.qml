@@ -13,12 +13,12 @@ Rectangle {
     property string glyph: ""
     property int glyphSize: 20
     // Optional short wordmark shown instead of `iconSrc` (e.g. "ss." in place
-    // of the ML4W mark), drawn in the bar's normal text font.
+    // of the SAL1E mark), drawn in the bar's normal text font.
     property string label: ""
     property int labelSize: 15
     readonly property bool hasText: glyph !== "" || label !== ""
     // Draw a filled rounded square behind the glyph/label, so a text mark
-    // reads like a small logo tile (the old ML4W mark's shape).
+    // reads like a small logo tile (the old SAL1E mark's shape).
     property bool badge: false
     property int badgeSize: 18
     property real badgeRadius: 5
@@ -39,7 +39,7 @@ Rectangle {
 
     // Every button gets the same accent-filled circle on hover/selection.
     // (colorize only controls whether the icon itself is recolored, so the
-    // ML4W logo keeps its own colors while still matching the others.)
+    // SAL1E logo keeps its own colors while still matching the others.)
     color: btn.active ? Theme.primary : "transparent"
 
     // Fade the accent circle in on hover/selection and out again on leave.

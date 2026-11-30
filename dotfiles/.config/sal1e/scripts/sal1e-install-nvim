@@ -36,14 +36,16 @@ if gum confirm "Do you really want to proceed?"; then
         info "Backup created in folder $BACKUP_DIR"
     fi
 
-    # Prepare Temporary Folder
+    # Install the vendored SAL1E nvim configuration.
     TEMP_DIR=$(mktemp -d -t sal1e-nvim-XXXXXX)
-    info "Cloning SAL1E nvim configuration into $TEMP_DIR..."
-    git clone --depth=1 https://github.com/mylinuxforwork/sal1e-nvim.git "$TEMP_DIR"
-    cd "$TEMP_DIR"
+    REPO_BASE="${REPO_BASE:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles}"
+    mkdir -p "$TEMP_DIR/nvim"
+    info "Downloading vendored SAL1E nvim configuration into $TEMP_DIR..."
+    curl -fsSL "$REPO_BASE/main/vendor/sal1e-nvim/Makefile" -o "$TEMP_DIR/Makefile"
+    curl -fsSL "$REPO_BASE/main/vendor/sal1e-nvim/nvim/init.vim" -o "$TEMP_DIR/nvim/init.vim"
 
     info "Installing SAL1E nvim configuration to ~/.config..."
-    make install
+    make -C "$TEMP_DIR" install
 
     # Cleanup
     rm -rf "$TEMP_DIR"

@@ -59,9 +59,9 @@
     // Cliphist
     "custom/cliphist": {
         "format": "",
-        "on-click": "sleep 0.1 && ~/.config/ml4w/scripts/ml4w-cliphist",
-        "on-click-right": "sleep 0.1 && ~/.config/ml4w/scripts/ml4w-cliphist d",
-        "on-click-middle": "sleep 0.1 && ~/.config/ml4w/scripts/ml4w-cliphist w",
+        "on-click": "sleep 0.1 && ~/.config/sal1e/scripts/sal1e-cliphist",
+        "on-click-right": "sleep 0.1 && ~/.config/sal1e/scripts/sal1e-cliphist d",
+        "on-click-middle": "sleep 0.1 && ~/.config/sal1e/scripts/sal1e-cliphist w",
         "tooltip": false
     },
 
@@ -83,9 +83,9 @@
         "tooltip-format": "{}",
         "escape": true,
         "return-type": "json",
-        "exec": "~/.config/ml4w/scripts/ml4w-check-system-updates",
+        "exec": "~/.config/sal1e/scripts/sal1e-check-system-updates",
         "restart-interval": 60,
-        "on-click": "~/.config/ml4w/settings/installupdates.sh",
+        "on-click": "~/.config/sal1e/settings/installupdates.sh",
         "tooltip": false
     },
 
@@ -113,7 +113,7 @@
     // Settings
     "custom/settings": {
         "format": "",
-        "on-click": "flatpak run com.ml4w.settings",
+        "on-click": "flatpak run com.sal1e.settings",
         "tooltip": false
     },
 
@@ -134,14 +134,14 @@
     // Browser Launcher
     "custom/browser": {
         "format": "",
-        "on-click": "~/.config/ml4w/settings/browser.sh",
+        "on-click": "~/.config/sal1e/settings/browser.sh",
         "tooltip": false
     },
 
-    // ML4W Welcome App
-    "custom/ml4w-welcome": {
-        "on-click": "flatpak run com.ml4w.sidebar",
-        "on-click-right": "flatpak run com.ml4w.welcome",
+    // SAL1E Welcome App
+    "custom/sal1e-welcome": {
+        "on-click": "flatpak run com.sal1e.sidebar",
+        "on-click-right": "flatpak run com.sal1e.welcome",
         "format": " ",
         "tooltip-format": "Open Sidebar"
     },
@@ -156,7 +156,7 @@
     // Rofi Application Launcher
     "custom/appmenu": {
         "format": "Apps",
-        "on-click": "~/.config/ml4w/scripts/ml4w-launcher",
+        "on-click": "~/.config/sal1e/scripts/sal1e-launcher",
         "on-click-right": "~/.config/hypr/scripts/keybindings.sh",
         "tooltip": false
     },
@@ -164,7 +164,7 @@
     // Power Menu
     "custom/exit": {
         "format": "",
-        "on-click": "ml4w-powermenu toggle",
+        "on-click": "sal1e-powermenu toggle",
         "tooltip": false
     },
 
@@ -188,7 +188,7 @@
     // Clock
     "clock": {
         "format": "{:%H:%M %a}",
-        "on-click": "flatpak run com.ml4w.calendar",
+        "on-click": "flatpak run com.sal1e.calendar",
         "tooltip": false
     },
 

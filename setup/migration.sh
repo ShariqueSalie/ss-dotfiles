@@ -17,24 +17,6 @@ if [ -L $NVIM_DIR ]; then
     fi
 fi
 
-# Remove legacy ML4W Apps
-FLATPAK_ID="com.ml4w.welcome"
-if flatpak info "$FLATPAK_ID" > /dev/null 2>&1; then
-    flatpak remove -y $FLATPAK_ID
-fi
-FLATPAK_ID="com.ml4w.settings"
-if flatpak info "$FLATPAK_ID" > /dev/null 2>&1; then
-    flatpak remove -y $FLATPAK_ID
-fi
-FLATPAK_ID="com.ml4w.sidebar"
-if flatpak info "$FLATPAK_ID" > /dev/null 2>&1; then
-    flatpak remove -y $FLATPAK_ID
-fi
-FLATPAK_ID="com.ml4w.dotfilesinstaller"
-if flatpak info "$FLATPAK_ID" > /dev/null 2>&1; then
-    flatpak remove -y $FLATPAK_ID
-fi
-
 # Remove matugen from .local/bin
 if [ -f $HOME/.local/bin/matugen ]; then
     rm "$HOME/.local/bin/matugen"
@@ -47,21 +29,21 @@ if [ -f $HOME/.config/hypr/conf/windowrules/default52.conf ]; then
     info "default52.conf windowrule removed."
 fi
 
-if [ -f $HOME/.config/ml4w/settings/wallpaper-effect.sh ]; then
-    mv $HOME/.config/ml4w/settings/wallpaper-effect.sh $HOME/.config/ml4w/settings/wallpaper-effect
+if [ -f $HOME/.config/sal1e/settings/wallpaper-effect.sh ]; then
+    mv $HOME/.config/sal1e/settings/wallpaper-effect.sh $HOME/.config/sal1e/settings/wallpaper-effect
 fi
 
-if [ -f $HOME/.config/ml4w/settings/wallpaper-automation.sh ]; then
-    mv $HOME/.config/ml4w/settings/wallpaper-automation.sh $HOME/.config/ml4w/settings/wallpaper-automation
+if [ -f $HOME/.config/sal1e/settings/wallpaper-automation.sh ]; then
+    mv $HOME/.config/sal1e/settings/wallpaper-automation.sh $HOME/.config/sal1e/settings/wallpaper-automation
 fi
 
 # Update an old default editor.sh that the user did not change. Old
 # releases shipped only the line "gnome-text-editor" (or "mousepad"). That
-# line drops the file names that callers such as "ml4w-dock edit" give.
+# line drops the file names that callers such as "sal1e-dock edit" give.
 # The update restores the old settings folder, so the new default editor.sh
 # does not replace it.
-ml4w_migrate_editor() {
-    local editor_file="$HOME/.config/ml4w/settings/editor.sh"
+sal1e_migrate_editor() {
+    local editor_file="$HOME/.config/sal1e/settings/editor.sh"
     [ -f "$editor_file" ] || return 0
     local editor_cmd
     editor_cmd="$(< "$editor_file")"
@@ -73,22 +55,22 @@ ml4w_migrate_editor() {
             ;;
     esac
 }
-ml4w_migrate_editor
-unset -f ml4w_migrate_editor
+sal1e_migrate_editor
+unset -f sal1e_migrate_editor
 
 # Move away the nested settings folder that old installer versions made.
 # Before the installer used "cp -aT", each update copied the settings folder
 # into itself as settings/settings. No script reads that copy. The move keeps
-# it in ~/.cache/ml4w, so the user can still get files back from it.
-ml4w_migrate_nested_settings() {
-    local nested_dir="$HOME/.config/ml4w/settings/settings"
+# it in ~/.cache/sal1e, so the user can still get files back from it.
+sal1e_migrate_nested_settings() {
+    local nested_dir="$HOME/.config/sal1e/settings/settings"
     [ -d "$nested_dir" ] && [ ! -L "$nested_dir" ] || return 0
     local target_dir
-    target_dir="$HOME/.cache/ml4w/nested-settings-$(date +%Y%m%d_%H%M%S)"
-    mkdir -p "$HOME/.cache/ml4w"
+    target_dir="$HOME/.cache/sal1e/nested-settings-$(date +%Y%m%d_%H%M%S)"
+    mkdir -p "$HOME/.cache/sal1e"
     if mv -- "$nested_dir" "$target_dir"; then
         info "Nested folder $nested_dir moved to $target_dir"
     fi
 }
-ml4w_migrate_nested_settings
-unset -f ml4w_migrate_nested_settings
+sal1e_migrate_nested_settings
+unset -f sal1e_migrate_nested_settings

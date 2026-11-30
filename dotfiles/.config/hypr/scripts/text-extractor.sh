@@ -38,7 +38,7 @@ OCR_LANGUAGE_LIST="$(dnf list --installed 2>/dev/null | grep -iE "tesseract-(ocr
 
 argc() { echo $#; }
 rofi_cmd() {
-    $HOME/.config/ml4w/scripts/ml4w-launcher dmenu -c ~/.config/rofi/config-ocr-lang.rasi -l 3 -p "Select the OCR language" --rofi-args "-no-show-icons -width 30"
+    $HOME/.config/sal1e/scripts/sal1e-launcher dmenu -c ~/.config/rofi/config-ocr-lang.rasi -l 3 -p "Select the OCR language" --rofi-args "-no-show-icons -width 30"
 }
 
 if [ "$(argc $OCR_LANGUAGE_LIST)" -gt 1 ]; then

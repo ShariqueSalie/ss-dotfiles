@@ -1,8 +1,8 @@
 --    __  _____  _____      __  ____  ____
 --   /  |/  / / / / / | /| / / / __ \/ __/
---  / /|_/ / /_/_  _/ |/ |/ / / /_/ /\ \  
+--  / /|_/ / /_/_  _/ |/ |/ / / /_/ /\ \
 -- /_/  /_/____//_/ |__/|__/  \____/___/
---   
+--
 -- Advanced configuration for Hyprland
 
 -- FUNCTIONS
@@ -34,7 +34,7 @@ require("conf.misc")
 require("conf.keybinding")
 require("conf.windowrule")
 require("conf.animation")
-require("conf.ml4w")
+require("conf.sal1e")
 
 -- HYPRMOD
 require("hyprland-gui")

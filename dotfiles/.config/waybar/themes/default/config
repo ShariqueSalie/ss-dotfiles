@@ -7,7 +7,7 @@
     // Choose the order of the modules
     "modules-left": ["hyprland/workspaces","custom/waybarthemes"],
     "modules-center": ["hyprland/window"],
-    "modules-right": ["custom/ml4w-welcome","mpd", "idle_inhibitor", "pulseaudio", "network", "cpu", "memory", "temperature", "backlight", "keyboard-state", "sway/language", "battery", "battery#bat2", "clock", "tray"],
+    "modules-right": ["custom/sal1e-welcome","mpd", "idle_inhibitor", "pulseaudio", "network", "cpu", "memory", "temperature", "backlight", "keyboard-state", "sway/language", "battery", "battery#bat2", "clock", "tray"],
     // Modules configuration
     "keyboard-state": {
         "numlock": true,
@@ -18,17 +18,17 @@
             "unlocked": ""
         }
     },
-    // ML4W Welcome App
-    "custom/ml4w-welcome": {
-        "on-click": "sleep 0.1 && ~/.config/ml4w/settings/ml4w-sidebar.sh",
-        "on-click-right": "sleep 0.1 && com.ml4w.welcome",
+    // SAL1E Welcome App
+    "custom/sal1e-welcome": {
+        "on-click": "sleep 0.1 && ~/.config/sal1e/settings/sal1e-sidebar.sh",
+        "on-click-right": "sleep 0.1 && com.sal1e.welcome",
         "format": " ",
         "tooltip": false
-    },    
+    },
     // Waybar Themes
     "custom/waybarthemes": {
         "format": "Themes",
-        "on-click": "~/.config/ml4w/waybar/themeswitcher.sh",
+        "on-click": "~/.config/sal1e/waybar/themeswitcher.sh",
         "tooltip": false
     },
     "sway/mode": {

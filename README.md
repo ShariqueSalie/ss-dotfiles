@@ -6,6 +6,11 @@ Full featured desktop environment based on the dynamic tiling window manager Hyp
 
 Firefox is the default browser. Fedora uses firewalld and SELinux.
 
+All profile paths, commands and helper apps use SAL1E names. The installer,
+dock, power menu, settings app, launcher wrapper, Neovim config and SDDM theme
+are vendored under `vendor/`, so the desktop install does not download any
+upstream-branded installers.
+
 ### Desktop install
 
 Graphical desktop (Fedora):
@@ -49,5 +54,5 @@ Salie Utils catalog entries for Gaming and Programming are in
 
 ## Special Thanks
 
-I want to say thank you to ML4W OS and all other Developers who are creating awesome configurations for our favorite Tiling Window Manager Hyprland.
+I want to thank the upstream Hyprland dotfiles community and all developers who create awesome configurations for our favorite tiling window manager, Hyprland.
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-#                                 __        __ 
+#                                 __        __
 #   ___ ___________ ___ ___  ___ / /  ___  / /_
 #  (_-</ __/ __/ -_) -_) _ \(_-</ _ \/ _ \/ __/
-# /___/\__/_/  \__/\__/_//_/___/_//_/\___/\__/ 
-#                                              
+# /___/\__/_/  \__/\__/_//_/___/_//_/\___/\__/
+#
 # Based on https://github.com/hyprwm/contrib/blob/main/grimblast/screenshot.sh
 
 # -----------------------------------------------------
@@ -16,11 +16,11 @@ SAVE_DIR="$HOME/Pictures"
 SAVE_FILENAME="screenshot_$(date +%d%m%Y_%H%M%S).jpg"
 
 # Load Settings
-if [ -f ~/.config/ml4w/settings/screenshot-folder ]; then
-    SAVE_DIR=$(cat ~/.config/ml4w/settings/screenshot-folder)
+if [ -f ~/.config/sal1e/settings/screenshot-folder ]; then
+    SAVE_DIR=$(cat ~/.config/sal1e/settings/screenshot-folder)
 fi
-if [ -f ~/.config/ml4w/settings/screenshot-filename ]; then
-    SAVE_FILENAME=$(cat ~/.config/ml4w/settings/screenshot-filename)
+if [ -f ~/.config/sal1e/settings/screenshot-filename ]; then
+    SAVE_FILENAME=$(cat ~/.config/sal1e/settings/screenshot-filename)
 fi
 
 eval screenshot_folder="$SAVE_DIR"
@@ -40,7 +40,7 @@ case $extension in
 esac
 
 # Notifications
-source "$HOME/.config/ml4w/scripts/ml4w-notification-handler"
+source "$HOME/.config/sal1e/scripts/sal1e-notification-handler"
 APP_NAME="Screen Capture"
 NOTIFICATION_ICON="camera-photo-symbolic"
 
@@ -48,7 +48,7 @@ NOTIFICATION_ICON="camera-photo-symbolic"
 MENU_CLOSE_DELAY="0.6"
 
 # Screenshot Editor
-export GRIMBLAST_EDITOR="$(cat ~/.config/ml4w/settings/screenshot-editor)"
+export GRIMBLAST_EDITOR="$(cat ~/.config/sal1e/settings/screenshot-editor)"
 
 # Quick instant mode: full screen
 take_instant_full() {
@@ -159,7 +159,7 @@ edit='Edit'
 
 # Launcher CMD
 rofi_cmd() {
-    $HOME/.config/ml4w/scripts/ml4w-launcher dmenu -c ~/.config/rofi/config-screenshot.rasi -l 2 -p "Take screenshot" --rofi-args "-no-show-icons -width 30" --walker-args "--height 285"
+    $HOME/.config/sal1e/scripts/sal1e-launcher dmenu -c ~/.config/rofi/config-screenshot.rasi -l 2 -p "Take screenshot" --rofi-args "-no-show-icons -width 30" --walker-args "--height 285"
 }
 
 # Pass variables to the launcher
@@ -171,7 +171,7 @@ run_rofi() {
 # Choose Timer
 # CMD
 timer_cmd() {
-    $HOME/.config/ml4w/scripts/ml4w-launcher dmenu -c ~/.config/rofi/config-screenshot.rasi -l 5 -p "Choose timer" --rofi-args "-no-show-icons -width 30" --walker-args "--height 285"
+    $HOME/.config/sal1e/scripts/sal1e-launcher dmenu -c ~/.config/rofi/config-screenshot.rasi -l 5 -p "Choose timer" --rofi-args "-no-show-icons -width 30" --walker-args "--height 285"
 }
 
 # Ask for confirmation
@@ -207,14 +207,14 @@ timer_run() {
 # Chose Screenshot Type
 # CMD
 type_screenshot_cmd() {
-    $HOME/.config/ml4w/scripts/ml4w-launcher dmenu -c ~/.config/rofi/config-screenshot.rasi -l 7 -p "Type of screenshot" --rofi-args "-no-show-icons -width 30" --walker-args "--height 440"
+    $HOME/.config/sal1e/scripts/sal1e-launcher dmenu -c ~/.config/rofi/config-screenshot.rasi -l 7 -p "Type of screenshot" --rofi-args "-no-show-icons -width 30" --walker-args "--height 440"
 }
 
 # Ask for confirmation
 type_screenshot_exit() {
     # Rofi can make the divider non-selectable; walker shows it as a plain entry
     local divider="$option_divider"
-    if [[ "$($HOME/.config/ml4w/scripts/ml4w-launcher which)" == "rofi" ]]; then
+    if [[ "$($HOME/.config/sal1e/scripts/sal1e-launcher which)" == "rofi" ]]; then
         divider="$option_divider\0nonselectable\x1ftrue"
     fi
     printf "%b\n" "$option_quick_1" "$option_quick_2" "$option_quick_3" "$divider" "$option_capture_1" "$option_capture_2" "$option_capture_3" | type_screenshot_cmd
@@ -251,7 +251,7 @@ type_screenshot_run() {
 # Choose to save or copy photo
 # CMD
 copy_save_editor_cmd() {
-    $HOME/.config/ml4w/scripts/ml4w-launcher dmenu -c ~/.config/rofi/config-screenshot.rasi -l 4 -p "How to save" --rofi-args "-no-show-icons -width 30" --walker-args "--height 285"
+    $HOME/.config/sal1e/scripts/sal1e-launcher dmenu -c ~/.config/rofi/config-screenshot.rasi -l 4 -p "How to save" --rofi-args "-no-show-icons -width 30" --walker-args "--height 285"
 }
 
 # Ask for confirmation

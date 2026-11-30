@@ -120,8 +120,8 @@ Item {
         }
     }
 
-    // Styled ML4W Button for the "Today" action
-    component ML4WButton: Button {
+    // Styled SAL1E Button for the "Today" action
+    component SAL1EButton: Button {
         background: Rectangle {
             color: "transparent"
             border.color: Theme.primary
@@ -275,7 +275,7 @@ Item {
                     }
                 }
 
-                ML4WButton {
+                SAL1EButton {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Today"

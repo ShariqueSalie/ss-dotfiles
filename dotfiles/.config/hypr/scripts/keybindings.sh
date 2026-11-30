@@ -3,16 +3,16 @@
 # -----------------------------------------------------
 # Load Launcher
 # -----------------------------------------------------
-launcher=$($HOME/.config/ml4w/scripts/ml4w-launcher which)
+launcher=$($HOME/.config/sal1e/scripts/sal1e-launcher which)
 
 # Use Walker (one entry per line)
 _show_walker() {
-    awk -F '\t' '{ printf "%s  ➔ %s\n", $1, $2 }' | $HOME/.config/ml4w/scripts/ml4w-launcher dmenu -p "Keybinds"
+    awk -F '\t' '{ printf "%s  ➔ %s\n", $1, $2 }' | $HOME/.config/sal1e/scripts/sal1e-launcher dmenu -p "Keybinds"
 }
 
 # Use Rofi (two-line entries separated by null)
 _show_rofi() {
-    awk -F '\t' '{ printf "%s\n➔ %s\0", $1, $2 }' | $HOME/.config/ml4w/scripts/ml4w-launcher dmenu -p "Keybinds" -c ~/.config/rofi/config-compact.rasi --rofi-args "-sep \\0 -eh 2"
+    awk -F '\t' '{ printf "%s\n➔ %s\0", $1, $2 }' | $HOME/.config/sal1e/scripts/sal1e-launcher dmenu -p "Keybinds" -c ~/.config/rofi/config-compact.rasi --rofi-args "-sep \\0 -eh 2"
 }
 
 # Pipe the JSON stream through jq and awk into the configured launcher
@@ -28,10 +28,10 @@ BEGIN {
     # Extract values from jq JSON string
     match($0, /"modmask":([0-9]+)/, m)
     modmask = m[1]
-    
+
     match($0, /"key":"([^"]+)"/, k)
     key = toupper(k[1])
-    
+
     match($0, /"description":"([^"]+)"/, d)
     desc = d[1]
 

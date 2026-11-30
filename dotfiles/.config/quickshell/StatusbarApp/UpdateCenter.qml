@@ -8,7 +8,7 @@ import qs.CustomTheme
 // status bar's own window (like the calendar and the audio output dropdown, so
 // it receives clicks under the layer-shell input mask).
 //
-// It lists one row per provider from ml4w-update-center: the system package
+// It lists one row per provider from sal1e-update-center: the system package
 // manager, Flatpak and the dotfiles' GitHub branch. Each row expands to show
 // the individual packages/commits and can launch that provider's update.
 Item {
@@ -148,7 +148,7 @@ Item {
         return lines.join("\n")
     }
 
-    // Small bordered text button, matching the calendar's ML4WButton.
+    // Small bordered text button, matching the calendar's SAL1EButton.
     component MiniButton: Rectangle {
         id: control
 

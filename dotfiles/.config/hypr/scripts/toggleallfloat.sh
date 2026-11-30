@@ -9,7 +9,7 @@
 hyprctl dispatch workspaceopt allfloat
 
 # Notifications
-source "$HOME/.config/ml4w/scripts/ml4w-notification-handler"
+source "$HOME/.config/sal1e/scripts/sal1e-notification-handler"
 
 notify_user \
         --a "System" \

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-theme_file="$HOME/.config/ml4w/settings/waybar-theme.sh"
-default_theme="ml4w-glass-center"
+theme_file="$HOME/.config/sal1e/settings/waybar-theme.sh"
+default_theme="sal1e-glass-center"
 
 if [ -f "$theme_file" ]; then
     themestyle=$(cat "$theme_file")

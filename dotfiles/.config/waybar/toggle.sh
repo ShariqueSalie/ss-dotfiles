@@ -7,9 +7,9 @@
 #            |___/ |___/                         |___/
 #
 
-if [ -f $HOME/.config/ml4w/settings/waybar-disabled ]; then
-    rm $HOME/.config/ml4w/settings/waybar-disabled
+if [ -f $HOME/.config/sal1e/settings/waybar-disabled ]; then
+    rm $HOME/.config/sal1e/settings/waybar-disabled
 else
-    touch $HOME/.config/ml4w/settings/waybar-disabled
+    touch $HOME/.config/sal1e/settings/waybar-disabled
 fi
 $HOME/.config/waybar/launch.sh &

@@ -1,0 +1,1 @@
+$(cat ~/.config/sal1e/settings/terminal.sh) --class dotfiles-floating -e btop

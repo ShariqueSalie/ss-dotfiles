@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-CACHE_DIR="${BRIGHTNESS_CACHE_DIR:-/tmp/ml4w-brightness}"
+CACHE_DIR="${BRIGHTNESS_CACHE_DIR:-/tmp/sal1e-brightness}"
 DISPLAYS_TTL=30
 BRIGHTNESS_TTL=15
 DAEMON_INTERVAL=10

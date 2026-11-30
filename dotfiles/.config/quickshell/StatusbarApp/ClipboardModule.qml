@@ -6,7 +6,7 @@ import QtQuick.Layouts
 import qs.CustomTheme
 
 // Shows the number of entries in the clipboard history next to a clipboard
-// icon; clicking it opens the ML4W clipboard manager (ml4w-cliphist, the same
+// icon; clicking it opens the SAL1E clipboard manager (sal1e-cliphist, the same
 // script as SUPER + V and the Waybar module), which is walker or rofi
 // depending on the selected launcher.
 //
@@ -24,7 +24,7 @@ Rectangle {
     // Run the module's action (mouse click or keyboard Return).
     function activate(): void {
         Quickshell.execDetached(["bash", "-c",
-            Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-cliphist"])
+            Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-cliphist"])
     }
 
     function refresh(): void {
@@ -95,12 +95,12 @@ Rectangle {
     // line per item). The launcher is resolved on every count, so switching it
     // in the settings is picked up without a reload. elephant is only queried
     // once its daemon socket exists: a query without the daemon just panics,
-    // and a query client running at login made `ml4w-walker start` take it
+    // and a query client running at login made `sal1e-walker start` take it
     // for the daemon and skip starting elephant.
     Process {
         id: countProc
         command: ["bash", "-c",
-            "if [ \"$(\"$HOME\"/.config/ml4w/scripts/ml4w-launcher which)\" = walker ]; then "
+            "if [ \"$(\"$HOME\"/.config/sal1e/scripts/sal1e-launcher which)\" = walker ]; then "
             + "if [ -S \"${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/elephant/elephant.sock\" ]; then "
             + "timeout 3 elephant query --json 'clipboard;;100000' 2>/dev/null | grep -c '\"identifier\"'; "
             + "else echo 0; fi; "

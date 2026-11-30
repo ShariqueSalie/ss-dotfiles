@@ -2,7 +2,7 @@
 
 [templates.colorsjson]
 input_path = '~/.config/matugen/templates/colors.json'
-output_path = '~/.config/ml4w/colors/colors.json'
+output_path = '~/.config/sal1e/colors/colors.json'
 
 [templates.kitty]
 input_path = '~/.config/matugen/templates/kitty-colors.conf'
@@ -62,37 +62,37 @@ output_path = '~/.cache/wal/sequences'
 
 [templates.primary]
 input_path = '~/.config/matugen/templates/primary'
-output_path = '~/.config/ml4w/colors/primary'
+output_path = '~/.config/sal1e/colors/primary'
 
 [templates.secondary]
 input_path = '~/.config/matugen/templates/secondary'
-output_path = '~/.config/ml4w/colors/secondary'
+output_path = '~/.config/sal1e/colors/secondary'
 
 [templates.on_surface]
 input_path = '~/.config/matugen/templates/onsurface'
-output_path = '~/.config/ml4w/colors/onsurface'
+output_path = '~/.config/sal1e/colors/onsurface'
 
 [templates.on_primary]
 input_path = '~/.config/matugen/templates/onprimary'
-output_path = '~/.config/ml4w/colors/onprimary'
+output_path = '~/.config/sal1e/colors/onprimary'
 
-[templates.ml4w_dotfiles_settings]
+[templates.sal1e_dotfiles_settings]
 input_path  = "./templates/colors.json"
-output_path = "~/.local/share/ml4w-dotfiles-settings/colors/colors.json"
+output_path = "~/.local/share/sal1e-dotfiles-settings/colors/colors.json"
 
-# Colors of the ML4W Dock (github.com/mylinuxforwork/ml4w-dock), which reads
-# its own copy so it can also run without the rest of the ML4W shell. It watches the file, so no
-# post_hook is needed. The path is theme.colorsFile in ~/.config/ml4w-dock/config.json.
-[templates.ml4w_dock]
+# Colors of the SAL1E Dock (github.com/ShariqueSalie/ss-dotfiles/tree/main/vendor/sal1e-dock), which reads
+# its own copy so it can also run without the rest of the SAL1E shell. It watches the file, so no
+# post_hook is needed. The path is theme.colorsFile in ~/.config/sal1e-dock/config.json.
+[templates.sal1e_dock]
 input_path  = "./templates/colors.json"
-output_path = "~/.config/ml4w-dock/colors.json"
+output_path = "~/.config/sal1e-dock/colors.json"
 
-# Colors of the ML4W Power Menu (github.com/mylinuxforwork/ml4w-powermenu), which
+# Colors of the SAL1E Power Menu (github.com/ShariqueSalie/ss-dotfiles/tree/main/vendor/sal1e-powermenu), which
 # reads its own copy like the dock. The path is theme.colorsFile in
-# ~/.config/ml4w-powermenu/config.json.
-[templates.ml4w_powermenu]
+# ~/.config/sal1e-powermenu/config.json.
+[templates.sal1e_powermenu]
 input_path  = "./templates/colors.json"
-output_path = "~/.config/ml4w-powermenu/colors.json"
+output_path = "~/.config/sal1e-powermenu/colors.json"
 
 [templates.quickshell_overview]
 input_path  = "./templates/quickshell-overview.qml"

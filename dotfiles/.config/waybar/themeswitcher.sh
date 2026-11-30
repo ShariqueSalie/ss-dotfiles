@@ -50,17 +50,17 @@ done
 # -----------------------------------------------------
 listNames=${listNames::-2}
 
-choice=$(echo -e "$listNames" | $HOME/.config/ml4w/scripts/ml4w-launcher dmenu --index -p "Themes" --rofi-args "-no-show-icons -width 30" --walker-args "--height 400")
+choice=$(echo -e "$listNames" | $HOME/.config/sal1e/scripts/sal1e-launcher dmenu --index -p "Themes" --rofi-args "-no-show-icons -width 30" --walker-args "--height 400")
 
 IFS="~"
 input=$listNames2
 read -ra array <<<"$input"
 
 # -----------------------------------------------------
-# Set new theme by writing the theme information to ~/.config/ml4w/settings/waybar-theme.sh
+# Set new theme by writing the theme information to ~/.config/sal1e/settings/waybar-theme.sh
 # -----------------------------------------------------
 if [ "$choice" ]; then
     echo "Loading waybar theme..."
-    echo "${listThemes[$choice + 1]}" >~/.config/ml4w/settings/waybar-theme.sh
+    echo "${listThemes[$choice + 1]}" >~/.config/sal1e/settings/waybar-theme.sh
     ~/.config/waybar/launch.sh
 fi

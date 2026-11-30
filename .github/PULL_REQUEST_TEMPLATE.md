@@ -18,9 +18,8 @@ This pull request adds/updates/fixes [describe the main goal or feature].
 ### How Has This Been Tested?
 
 <!-- Describe the steps you followed to test the changes. If applicable, mention the specific environment where the testing took place. -->
-- [ ] Tested on Arch Linux/Based Distro.
-- [ ] Tested on Fedora Linux/Based Distro.
-- [ ] Tested on openSuse.
+- [ ] Tested on Fedora Workstation.
+- [ ] Tested on Fedora Spin / Custom Fedora install.
 
 ### Checklist
 
@@ -34,7 +33,7 @@ Please ensure your pull request meets the following requirements:
 - [ ] I have made corresponding changes to the documentation
 - [ ] New and existing unit tests pass locally with my changes.
 
-### Screenshots 
+### Screenshots
 
 <!-- Add any screenshots to help explain your changes or to demonstrate the new feature. -->
 

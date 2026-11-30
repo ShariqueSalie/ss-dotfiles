@@ -1,0 +1,92 @@
+/*
+Default configuration file for the SAL1E Power Menu.
+
+This file documents the built-in defaults (kept in sync with defaultSettings in
+PowerSettings.qml). The power menu itself reads a single file:
+
+  ~/.config/sal1e-powermenu/config.json
+
+It is created empty on first start and merged over the built-in defaults below,
+so it only needs to carry the values you want to change. It is watched, so
+changes apply as soon as the file is saved.
+
+powermenu.order lists the buttons from top to bottom. The available buttons
+are lock, suspend, logout, reboot and poweroff. Leave one out to hide it.
+
+commands.<button> is what a click on that button runs. It is run through bash,
+so a leading ~, arguments and pipes all work.
+
+powermenu.marginRight is the distance of the open menu from the right edge of
+the screen.
+
+powermenu.editorCommand opens config.json when `edit` is called over IPC. The
+file path is appended as the last argument. When it is empty or its program
+cannot be found, xdg-open is used instead.
+
+border.colorTop / border.colorBottom override the colors of the gradient border
+(e.g. "#ff0000"). Empty uses the theme colors.
+
+theme.colorsFile is the JSON file of Material color roles the power menu takes
+its colors from (matugen's templates/colors.json format). It is watched, so the
+power menu recolors whenever the file changes.
+
+theme.opacityFile holds a shared background opacity as a percentage (0-100),
+written by the Opacity slider in the SAL1E sidebar. While the file exists and
+holds a number, it overrides opacity.normal; when it is missing or invalid,
+opacity.normal is used. Set it to "" to always use opacity.normal.
+
+theme.transparentBorderFile holds "on" or "off", written by the Transparent
+Border switch in the SAL1E sidebar. On (also when the file is missing or the
+setting is ""): the border fades with the background. Off: the border stays at
+80% opacity.
+
+theme.blurFile holds "on" or "off", written by the Blur switch in the SAL1E
+sidebar (which also turns on a Hyprland blur rule). While it is "on", the drop
+shadow is hidden, because the blur would end in a hard edge around it.
+*/
+{
+    "powermenu": {
+        "order": [
+            "lock",
+            "suspend",
+            "logout",
+            "reboot",
+            "poweroff"
+        ],
+        "marginRight": 0,
+        "editorCommand": "~/.config/sal1e/settings/editor.sh"
+    },
+    "commands": {
+        "lock": "~/.config/sal1e/scripts/sal1e-power -l",
+        "suspend": "~/.config/sal1e/scripts/sal1e-power -s",
+        "logout": "~/.config/sal1e/scripts/sal1e-power -e",
+        "reboot": "~/.config/sal1e/scripts/sal1e-power -r",
+        "poweroff": "~/.config/sal1e/scripts/sal1e-power -p"
+    },
+    "button": {
+        "size": 50,
+        "iconSize": 22,
+        "spacing": 20,
+        "borderWidth": 1
+    },
+    "pill": {
+        "radius": 40,
+        "paddingX": 15,
+        "paddingY": 20,
+        "animationDuration": 350
+    },
+    "border": {
+        "width": 2,
+        "colorTop": "",
+        "colorBottom": ""
+    },
+    "opacity": {
+        "normal": 0.9
+    },
+    "theme": {
+        "colorsFile": "~/.config/sal1e-powermenu/colors.json",
+        "opacityFile": "~/.config/sal1e/settings/quickshell-opacity",
+        "transparentBorderFile": "~/.config/sal1e/settings/quickshell-transparent-border",
+        "blurFile": "~/.config/sal1e/settings/quickshell-blur"
+    }
+}

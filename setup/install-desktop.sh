@@ -2,7 +2,7 @@
 # ------------------------------------------------------------
 # Desktop install of ShariqueSalie/ss-dotfiles
 #
-# Installs the official ML4W dotfiles installer and then runs it with
+# Installs the official SAL1E dotfiles installer and then runs it with
 # this fork's manifest, so the resulting desktop carries the ss.
 # customizations (statusbar, fastfetch banner, keybindings, ...).
 #
@@ -21,14 +21,13 @@
 #
 # Environment:
 #   MANIFEST_URL   manifest to install (default: this fork's rolling manifest)
-#   INSTALLER_TAG  ml4w-dotfiles-installer tag (default: 0.3.1)
+#   REPO_BASE      raw base URL for the vendored installer and helper scripts
 # ------------------------------------------------------------
 set -euo pipefail
 
-MANIFEST_URL="${MANIFEST_URL:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles/main/hyprland-dotfiles.dotinst}"
-INSTALLER_URL="https://github.com/mylinuxforwork/ml4w-dotfiles-installer.git"
-INSTALLER_TAG="${INSTALLER_TAG:-0.3.1}"
-GAMING_URL="${GAMING_URL:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles/main/setup/install-gaming.sh}"
+REPO_BASE="${REPO_BASE:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles}"
+MANIFEST_URL="${MANIFEST_URL:-$REPO_BASE/main/hyprland-dotfiles.dotinst}"
+GAMING_URL="${GAMING_URL:-$REPO_BASE/main/setup/install-gaming.sh}"
 PROGRAMMING_URL="${PROGRAMMING_URL:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles/main/setup/install-programming.sh}"
 POWER_URL="${POWER_URL:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles/main/setup/install-power.sh}"
 
@@ -43,7 +42,7 @@ die() { printf '\033[1;31m[dotfiles]\033[0m %s\n' "$*" >&2; exit 1; }
 
 usage() {
     cat <<'EOF'
-Desktop install of ShariqueSalie/ss-dotfiles: ML4W Hyprland, the dwm-s
+Desktop install of ShariqueSalie/ss-dotfiles: SAL1E Hyprland, the dwm-s
 LightDM login screen and the Fedora gaming packages.
 
 Usage: install-desktop.sh [options]
@@ -59,13 +58,13 @@ Options:
 
 Environment:
   MANIFEST_URL   manifest to install (default: this fork's rolling manifest)
-  INSTALLER_TAG  ml4w-dotfiles-installer tag (default: 0.3.1)
+  REPO_BASE      raw base URL for the vendored installer and helper scripts
 EOF
 }
 
 while (($# > 0)); do
     case "$1" in
-        --no-greeter) export ML4W_NO_GREETER=1 ;;
+        --no-greeter) export SAL1E_NO_GREETER=1 ;;
         --no-gaming) INSTALL_GAMING=false ;;
         --no-programming) INSTALL_PROGRAMMING=false ;;
         --no-power) INSTALL_POWER=false ;;
@@ -91,81 +90,41 @@ fi
 say "Fedora detected"
 sudo dnf install -y git make curl jq
 
-# --- install the ML4W installer app -------------------------------------
-TEMP_DIR=$(mktemp -d -t ml4w-installer-XXXXXX)
+# --- install the vendored SAL1E installer --------------------------------
+TEMP_DIR=$(mktemp -d -t sal1e-installer-XXXXXX)
 trap 'rm -rf "$TEMP_DIR"' EXIT
-say "cloning ml4w-dotfiles-installer $INSTALLER_TAG"
-git clone --depth=1 --branch "$INSTALLER_TAG" -c advice.detachedHead=false "$INSTALLER_URL" "$TEMP_DIR"
-make -C "$TEMP_DIR" install
+INSTALLER_SRC="$TEMP_DIR/installer"
+mkdir -p "$INSTALLER_SRC/bin" "$INSTALLER_SRC/lib"
+for file in Makefile bin/sal1e-dotfiles-installer lib/colors.sh lib/helpers.sh lib/utils.sh; do
+    curl -fsSL "$REPO_BASE/main/vendor/sal1e-dotfiles-installer/$file" \
+        -o "$INSTALLER_SRC/$file"
+done
+make -C "$INSTALLER_SRC" install
 
 export PATH="$HOME/.local/bin:$PATH"
-command -v ml4w-dotfiles-installer >/dev/null ||
-    die "ml4w-dotfiles-installer is not on PATH ($HOME/.local/bin)"
-
-# --- migrate the old profile id to this fork's custom id ----------------
-# The manifest id was rebranded from com.ml4w.dotfiles to the custom
-# com.sali3.dotfiles. The ML4W installer only runs its backup/restore path
-# when the target profile directory already exists. Copy an older install
-# once so a re-run is treated as an update and keeps local customizations.
-migrate_profile_id() {
-    local manifest_json=""
-    if [[ "$MANIFEST_URL" =~ ^https?:// ]]; then
-        if ! manifest_json=$(curl -fsSL --max-time 30 "$MANIFEST_URL"); then
-            warn "could not read $MANIFEST_URL; skipping profile-id migration check"
-            return 0
-        fi
-    elif [ -f "$MANIFEST_URL" ]; then
-        manifest_json=$(cat "$MANIFEST_URL")
-    else
-        warn "manifest not readable ($MANIFEST_URL); skipping profile-id migration check"
-        return 0
-    fi
-
-    local new_id
-    new_id=$(printf '%s\n' "$manifest_json" | jq -r '.id // empty' 2>/dev/null) || new_id=""
-    if [ -z "$new_id" ]; then
-        warn "could not read profile id from manifest; skipping migration check"
-        return 0
-    fi
-
-    local old_id="com.ml4w.dotfiles"
-    [ "$new_id" = "$old_id" ] && return 0
-
-    local old_dir="$HOME/.mydotfiles/$old_id"
-    local new_dir="$HOME/.mydotfiles/$new_id"
-    local old_cfg="$HOME/.config/ml4w-dotfiles-installer/$old_id"
-    local new_cfg="$HOME/.config/ml4w-dotfiles-installer/$new_id"
-
-    if [ -d "$old_dir" ] && [ ! -e "$new_dir" ]; then
-        say "migrating dotfiles profile $old_id -> $new_id"
-        cp -a "$old_dir" "$new_dir"
-    fi
-    if [ -d "$old_cfg" ] && [ ! -e "$new_cfg" ]; then
-        cp -a "$old_cfg" "$new_cfg"
-    fi
-}
-migrate_profile_id
+command -v sal1e-dotfiles-installer >/dev/null ||
+    die "sal1e-dotfiles-installer is not on PATH ($HOME/.local/bin)"
 
 # --- install this fork --------------------------------------------------
 say "installing ShariqueSalie/ss-dotfiles from $MANIFEST_URL"
 
-# The ML4W installer asks "Do you want to proceed with the installation?"
+# The SAL1E installer asks "Do you want to proceed with the installation?"
 # through gum, which reads stdin. With the documented curl | bash one-liner
 # stdin is the pipe and already at EOF, gum treats that as "no" and the
 # installer exits with "Installation cancelled by user" after only checking
 # dependencies. Skip its prompt for a non-interactive stdin; a normal
 # interactive run still asks.
 if [ ! -t 0 ]; then
-    export ML4W_YES=1
+    export SAL1E_YES=1
 fi
 
-ml4w-dotfiles-installer --install "$MANIFEST_URL"
+sal1e-dotfiles-installer --install "$MANIFEST_URL"
 
 # The upstream installer exits 0 even when its prompt is answered "no" (or
 # reads EOF), so it can look like a successful run while nothing was
 # installed. Fail loudly instead of printing "done" for a no-op.
-if [ ! -e "$HOME/.config/ml4w/scripts/ml4w-restart-quickshell" ]; then
-    die "the ML4W installer did not install the dotfiles. See the log in ~/.local/state/ml4w-dotfiles-installer/logs"
+if [ ! -e "$HOME/.config/sal1e/scripts/sal1e-autostart" ]; then
+    die "the SAL1E installer did not install the dotfiles. See the log in ~/.local/state/sal1e-dotfiles-installer/logs"
 fi
 
 # --- Fedora gaming packages --------------------------------------------

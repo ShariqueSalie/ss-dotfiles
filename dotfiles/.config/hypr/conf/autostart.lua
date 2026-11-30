@@ -3,7 +3,7 @@ hl.on("hyprland.start", function ()
 
     -- Read wallpaper app setting
     local wallpaper_app = "quickshell"
-    local f = io.open(HOME .. "/.config/ml4w/settings/wallpaper-app", "r")
+    local f = io.open(HOME .. "/.config/sal1e/settings/wallpaper-app", "r")
     if f then
         wallpaper_app = f:read("*l"):match("^%s*(.-)%s*$")
         f:close()
@@ -23,9 +23,9 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
 
     -- Start listeners
-    hl.exec_cmd("~/.config/ml4w/listeners.sh --startall")
+    hl.exec_cmd("~/.config/sal1e/listeners.sh --startall")
 
-    -- Waybar is not started here: ml4w-autostart always runs ml4w-wallpaper,
+    -- Waybar is not started here: sal1e-autostart always runs sal1e-wallpaper,
     -- whose reload_waybar starts it once matugen has written the colors.
     -- Launching it here as well started waybar twice at login (#1904).
 
@@ -37,17 +37,17 @@ hl.on("hyprland.start", function ()
     -- dialogs.
     hl.exec_cmd("systemctl --user start hyprpolkitagent.service 2>/dev/null || /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 || true")
 
-    -- Restore wallpaper (skip for quickshell — handled inside ml4w-autostart)
+    -- Restore wallpaper (skip for quickshell — handled inside sal1e-autostart)
     if wallpaper_app ~= "quickshell" then
-        hl.exec_cmd("~/.config/ml4w/scripts/ml4w-wallpaper-app --restore")
+        hl.exec_cmd("~/.config/sal1e/scripts/sal1e-wallpaper-app --restore")
     end
 
     -- Autostart scripts -- log to a dated file, keeping only the last 10
     -- logs (the 9 newest existing ones plus the one written now)
     hl.exec_cmd(
-        "d=\"$HOME/.local/state/ml4w-os-hyprland\"; mkdir -p \"$d\"; " ..
-        "ls -1r \"$d\"/ml4w-autostart-*.log 2>/dev/null | tail -n +10 | xargs -r rm -f; " ..
-        "~/.config/ml4w/scripts/ml4w-autostart > \"$d/ml4w-autostart-$(date +%Y-%m-%d_%H-%M-%S).log\" 2>&1"
+        "d=\"$HOME/.local/state/sal1e-os-hyprland\"; mkdir -p \"$d\"; " ..
+        "ls -1r \"$d\"/sal1e-autostart-*.log 2>/dev/null | tail -n +10 | xargs -r rm -f; " ..
+        "~/.config/sal1e/scripts/sal1e-autostart > \"$d/sal1e-autostart-$(date +%Y-%m-%d_%H-%M-%S).log\" 2>&1"
     )
 
     -- Load GTK settings

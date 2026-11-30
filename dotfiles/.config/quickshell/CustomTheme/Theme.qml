@@ -1,17 +1,17 @@
 pragma Singleton
 import QtQuick
-import Quickshell 
-import Quickshell.Io 
+import Quickshell
+import Quickshell.Io
 
-QtObject { 
+QtObject {
     id: root
-    
+
     // Static properties
     readonly property string fontFamily: "Fira Sans Semibold"
     // Nerd Font used for glyph icons (the dwm-s "S" logo and similar); Fira
     // Sans does not carry the Private Use Area glyphs.
     readonly property string iconFontFamily: "MesloLGS Nerd Font Mono"
-    
+
     // True while the loaded palette is a light one. Derived from the palette
     // itself rather than read from the GTK preference, so it updates atomically
     // with reloadTheme() and stays correct for any hand-written colors.json.
@@ -71,14 +71,14 @@ QtObject {
 
     property var themeReader: Process {
         id: reader
-        command: ["cat", Quickshell.env("HOME") + "/.config/ml4w/colors/colors.json"]
-        
+        command: ["cat", Quickshell.env("HOME") + "/.config/sal1e/colors/colors.json"]
+
         // REQUIRED: Quickshell needs this to parse the binary stream into text
         stdout: StdioCollector {
             onStreamFinished: {
                 // "this.text" contains the full output of the cat command
                 var output = this.text.trim();
-                
+
                 if (output !== "") {
                     try {
                         var newColors = JSON.parse(output);
@@ -102,7 +102,7 @@ QtObject {
     // percentage (0-100) in a plain file so other Quickshell configs (dock,
     // power menu) can read and watch the same value:
     //
-    //   ~/.config/ml4w/settings/quickshell-opacity
+    //   ~/.config/sal1e/settings/quickshell-opacity
     //
     // -1 while the file is missing or invalid: each surface then keeps its own
     // default opacity.
@@ -126,7 +126,7 @@ QtObject {
 
     property var opacityFile: FileView {
         id: opacityFile
-        path: Quickshell.env("HOME") + "/.config/ml4w/settings/quickshell-opacity"
+        path: Quickshell.env("HOME") + "/.config/sal1e/settings/quickshell-opacity"
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
@@ -140,17 +140,17 @@ QtObject {
     // --- BLUR ---
     // Whether Hyprland blurs behind the Quickshell surfaces, mirrored from
     //
-    //   ~/.config/ml4w/settings/quickshell-blur
+    //   ~/.config/sal1e/settings/quickshell-blur
     //
-    // ("on"/"off", missing = on), which ml4w-quickshell-blur writes and
-    // hypr/conf/ml4w.lua reads. The blur rule uses ignore_alpha, so it also
+    // ("on"/"off", missing = on), which sal1e-quickshell-blur writes and
+    // hypr/conf/sal1e.lua reads. The blur rule uses ignore_alpha, so it also
     // blurs the denser part of a drop shadow and ends in a hard edge around the
     // panel. Surfaces therefore hide their shadow while blur is on.
     property bool blurEnabled: true
 
     property var blurFile: FileView {
         id: blurFile
-        path: Quickshell.env("HOME") + "/.config/ml4w/settings/quickshell-blur"
+        path: Quickshell.env("HOME") + "/.config/sal1e/settings/quickshell-blur"
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
@@ -163,7 +163,7 @@ QtObject {
     // opacity (on, the default) or stays at fixedBorderOpacity (off). Set from
     // the Transparent Border switch in the sidebar and stored as "on"/"off" in
     //
-    //   ~/.config/ml4w/settings/quickshell-transparent-border
+    //   ~/.config/sal1e/settings/quickshell-transparent-border
     //
     // which the dock and power menu watch as well. Missing = on.
     property bool transparentBorder: true
@@ -181,7 +181,7 @@ QtObject {
 
     property var transparentBorderFile: FileView {
         id: transparentBorderFile
-        path: Quickshell.env("HOME") + "/.config/ml4w/settings/quickshell-transparent-border"
+        path: Quickshell.env("HOME") + "/.config/sal1e/settings/quickshell-transparent-border"
         watchChanges: true
         printErrors: false
         onFileChanged: reload()

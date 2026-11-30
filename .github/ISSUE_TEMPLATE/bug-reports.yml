@@ -3,7 +3,7 @@ description: "Create a report to help improve"
 title: "[BUG] "
 labels: ["bug"]
 assignees:
-  - mylinuxforwork
+  - ShariqueSalie
 body:
   - type: markdown
     attributes:
@@ -56,9 +56,9 @@ body:
       description: "Select your Linux distribution."
       multiple: false
       options:
-        - "Arch Linux"
-        - "EndeavourOS"
-        - "Manjaro"
+        - "Fedora Workstation"
+        - "Fedora KDE"
+        - "Fedora Spin / Custom"
         - "Other (please specify below)"
     validations:
       required: true
@@ -84,7 +84,7 @@ body:
     id: terms
     attributes:
       label: Code of Conduct
-      description: By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/mylinuxforwork/dotfiles/blob/main/CODE_OF_CONDUCT.md)
+      description: By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/ShariqueSalie/ss-dotfiles/blob/main/CODE_OF_CONDUCT.md)
       options:
         - label: I agree to follow this project's Code of Conduct
           required: true

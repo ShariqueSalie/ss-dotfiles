@@ -13,6 +13,8 @@
 # ------------------------------------------------------------
 set -euo pipefail
 
+REPO_BASE="${REPO_BASE:-https://raw.githubusercontent.com/ShariqueSalie/ss-dotfiles}"
+
 DRY_RUN=false
 MINIMAL=false
 INSTALL_NVIM=true
@@ -156,15 +158,16 @@ install_sal1e_nvim() {
         fi
     fi
 
-    say "installing SAL1E Neovim configuration"
+    say "installing SAL1E Neovim configuration from the vendored copy"
     if $DRY_RUN; then
-        printf '  would run: git clone --depth=1 https://github.com/mylinuxforwork/sal1e-nvim.git <temp>\n'
-        printf '  would run: make -C <temp> install\n'
+        printf '  would download the vendored nvim config and run make install\n'
         return 0
     fi
     temp_dir=$(mktemp -d -t sal1e-nvim-XXXXXX)
     trap 'rm -rf "$temp_dir"' RETURN
-    if git clone --depth=1 https://github.com/mylinuxforwork/sal1e-nvim.git "$temp_dir" &&
+    mkdir -p "$temp_dir/nvim"
+    if curl -fsSL "$REPO_BASE/main/vendor/sal1e-nvim/Makefile" -o "$temp_dir/Makefile" &&
+       curl -fsSL "$REPO_BASE/main/vendor/sal1e-nvim/nvim/init.vim" -o "$temp_dir/nvim/init.vim" &&
        make -C "$temp_dir" install; then
         ok "SAL1E Neovim configuration installed"
     else

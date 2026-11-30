@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-#    ___                    
+#    ___
 #   / _ \___ _    _____ ____
 #  / ___/ _ \ |/|/ / -_) __/
-# /_/   \___/__,__/\__/_/   
-#                           
+# /_/   \___/__,__/\__/_/
+#
 
 terminate_clients() {
   	TIMEOUT=5
@@ -34,7 +34,7 @@ terminate_clients() {
 
 		echo ":: PID $pid has terminated."
 	done
-	bash $home/.config/ml4w/listeners.sh --stopall
+	bash $home/.config/sal1e/listeners.sh --stopall
 }
 
 if [[ "$1" == "exit" ]]; then

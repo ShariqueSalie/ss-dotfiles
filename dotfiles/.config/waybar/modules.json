@@ -54,12 +54,12 @@
     },
     "separate-outputs": true
   },
-  // ML4W Welcome App
-  "custom/ml4w-welcome": {
+  // SAL1E Welcome App
+  "custom/sal1e-welcome": {
     "on-click": "qs ipc call sidebar toggle",
     "on-click-right": "qs ipc call welcome toggle",
     "format": " ",
-    "tooltip-format": "Left: Open ML4W Sidebar\nRight: Open ML4W Welcome App"
+    "tooltip-format": "Left: Open SAL1E Sidebar\nRight: Open SAL1E Welcome App"
   },
   // Empty
   "custom/empty": {
@@ -75,7 +75,7 @@
 
   // Now Playing
   "custom/nowplaying": {
-    "exec": "~/.config/ml4w/scripts/ml4w-now-playing",
+    "exec": "~/.config/sal1e/scripts/sal1e-now-playing",
     "format": "  {text}",
     "return-type": "json",
     "interval": 1,
@@ -86,13 +86,13 @@
     "on-click-middle": "playerctl previous",
     "tooltip-format": "Left: Play/Pause\nRight: Next\nMiddle: Previous"
   },
-  
+
   // Cliphist
   "custom/cliphist": {
     "format": "",
-    "on-click": "sleep 0.1 && ~/.config/ml4w/scripts/ml4w-cliphist",
-    "on-click-right": "sleep 0.1 && ~/.config/ml4w/scripts/ml4w-cliphist d",
-    "on-click-middle": "sleep 0.1 && ~/.config/ml4w/scripts/ml4w-cliphist w",
+    "on-click": "sleep 0.1 && ~/.config/sal1e/scripts/sal1e-cliphist",
+    "on-click-right": "sleep 0.1 && ~/.config/sal1e/scripts/sal1e-cliphist d",
+    "on-click-middle": "sleep 0.1 && ~/.config/sal1e/scripts/sal1e-cliphist w",
     "tooltip-format": "Left: Open clipboard Manager\nRight: Delete an entry\nMiddle: Clear list",
     "on-scroll-up": "true",
     "on-scroll-down": "true"
@@ -102,12 +102,12 @@
     "format": "  {}",
     "escape": true,
     "return-type": "json",
-    "exec": "~/.config/ml4w/scripts/ml4w-check-system-updates",
+    "exec": "~/.config/sal1e/scripts/sal1e-check-system-updates",
     "interval": 1800,
     "signal": 1,
     "hide-empty-text": true,
-    "on-click": "~/.config/ml4w/settings/installupdates.sh",
-    "on-click-right": "~/.config/ml4w/settings/software.sh"
+    "on-click": "~/.config/sal1e/settings/installupdates.sh",
+    "on-click-right": "~/.config/sal1e/settings/software.sh"
   },
   // Wallpaper
   "custom/wallpaper": {
@@ -125,8 +125,8 @@
   // Settings
   "custom/settings": {
     "format": "",
-    "on-click": "sleep 0.1 && ml4w-dotfiles-settings com.sali3.dotfiles",
-    "tooltip-format": "ML4W Settings"
+    "on-click": "sleep 0.1 && sal1e-dotfiles-settings com.sali3.dotfiles",
+    "tooltip-format": "SAL1E Settings"
   },
   // Keybindings
   "custom/keybindings": {
@@ -145,21 +145,21 @@
     // START APPS LABEL
     "format": "Apps",
     // END APPS LABEL
-    "on-click": "~/.config/ml4w/scripts/ml4w-launcher",
+    "on-click": "~/.config/sal1e/scripts/sal1e-launcher",
     "on-click-right": "~/.config/hypr/scripts/keybindings.sh",
     "tooltip-format": "Left: Open the application launcher\nRight: Show all keybindings"
   },
   // Rofi Application Launcher
   "custom/appmenuicon": {
     "format": "",
-    "on-click": "sleep 0.2;~/.config/ml4w/scripts/ml4w-launcher",
+    "on-click": "sleep 0.2;~/.config/sal1e/scripts/sal1e-launcher",
     "on-click-right": "~/.config/hypr/scripts/keybindings.sh",
     "tooltip-format": "Left: Open the application launcher\nRight: Show all keybindings"
   },
   // Power Menu
   "custom/exit": {
     "format": "",
-    "on-click": "ml4w-powermenu toggle",
+    "on-click": "sal1e-powermenu toggle",
     "tooltip-format": "Open Power Menu"
   },
   // SwayNC
@@ -187,7 +187,7 @@
   "custom/hyprshade": {
     "format": "",
     "tooltip-format": "Toggle Screen Shader",
-    "on-click": "sleep 0.5; ~/.config/ml4w/scripts/ml4w-toggle-hyprsunset",
+    "on-click": "sleep 0.5; ~/.config/sal1e/scripts/sal1e-toggle-hyprsunset",
     "on-scroll-up": "true",
     "on-scroll-down": "true"
   },
@@ -237,14 +237,14 @@
   // CPU
   "cpu": {
     "format": "/ C {usage}% ",
-    "on-click": "~/.config/ml4w/settings/system-monitor.sh",
+    "on-click": "~/.config/sal1e/settings/system-monitor.sh",
     "on-scroll-up": "true",
     "on-scroll-down": "true"
   },
   // Memory
   "memory": {
     "format": "/ M {}% ",
-    "on-click": "~/.config/ml4w/settings/system-monitor.sh",
+    "on-click": "~/.config/sal1e/settings/system-monitor.sh",
     "on-scroll-up": "true",
     "on-scroll-down": "true"
   },
@@ -253,7 +253,7 @@
     "interval": 30,
     "format": "D {percentage_used}% ",
     "path": "/",
-    "on-click": "~/.config/ml4w/settings/system-monitor.sh",
+    "on-click": "~/.config/sal1e/settings/system-monitor.sh",
     "on-scroll-up": "true",
     "on-scroll-down": "true"
   },
@@ -327,8 +327,8 @@
     "tooltip-format-ethernet": " {ifname}\nIP: {ipaddr}\n up: {bandwidthUpBits} down: {bandwidthDownBits}",
     "tooltip-format-disconnected": "Disconnected",
     "max-length": 50,
-    "on-click": "~/.config/ml4w/settings/networkmanager.sh",
-    "on-click-right": "~/.config/ml4w/scripts/ml4w-toggle-nmapplet toggle",
+    "on-click": "~/.config/sal1e/settings/networkmanager.sh",
+    "on-click-right": "~/.config/sal1e/scripts/sal1e-toggle-nmapplet toggle",
   },
   // Battery
   "battery": {
@@ -396,7 +396,7 @@
   "format-disabled": "",
   "format-off": "",
   "interval": 30,
-  "on-click": "sleep 0.1 && ~/.config/ml4w/settings/bluetooth.sh",
+  "on-click": "sleep 0.1 && ~/.config/sal1e/settings/bluetooth.sh",
   "tooltip-format-connected": "Connected devices: {num_connections} connected\n\n{device_enumerate}",
   "tooltip-format-enumerate-connected": "{device_alias}",
   "tooltip-format-enumerate-connected-battery": "{device_alias}\t| Battery life: {device_battery_percentage}%",

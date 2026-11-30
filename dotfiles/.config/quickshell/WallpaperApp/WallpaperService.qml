@@ -9,10 +9,10 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    property string defaultWallpaperFolder: Quickshell.env("HOME") + "/.config/ml4w/wallpapers"
-    property string wallpaperSettingFile: Quickshell.env("HOME") + "/.config/ml4w/settings/wallpaper-folder"
-    property string currentWallpaperFile: Quickshell.env("HOME") + "/.cache/ml4w/hyprland-dotfiles/current_wallpaper"
-    property string wallpaperScript: Quickshell.env("HOME") + "/.config/ml4w/scripts/ml4w-wallpaper"
+    property string defaultWallpaperFolder: Quickshell.env("HOME") + "/.config/sal1e/wallpapers"
+    property string wallpaperSettingFile: Quickshell.env("HOME") + "/.config/sal1e/settings/wallpaper-folder"
+    property string currentWallpaperFile: Quickshell.env("HOME") + "/.cache/sal1e/hyprland-dotfiles/current_wallpaper"
+    property string wallpaperScript: Quickshell.env("HOME") + "/.config/sal1e/scripts/sal1e-wallpaper"
 
     // Start as default in case file does not exist
     property string wallpaperFolder: defaultWallpaperFolder

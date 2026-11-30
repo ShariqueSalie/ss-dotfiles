@@ -25,7 +25,7 @@
     "modules-center": [
         "hyprland/workspaces"
     ],
-    // Modules Right    
+    // Modules Right
     "modules-right": [
         "custom/updates",
         "pulseaudio",
@@ -38,7 +38,7 @@
         "custom/hyprshade",
         "tray",
         "custom/exit",
-        "custom/ml4w-welcome",
+        "custom/sal1e-welcome",
         "clock"
     ]
 }
