@@ -20,7 +20,7 @@ MANIFEST="$STATE_DIR/manifest"
 # Sources, toolchains and build caches for builds from source
 CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/sal1e-walker"
 
-DEFAULT_PROVIDERS="desktopapplications,menus"
+DEFAULT_PROVIDERS="desktopapplications,menus,clipboard"
 MIN_GLIBC="2.39"
 
 ALL_PROVIDERS=(
