@@ -304,6 +304,11 @@ resolve_tag() {
 install_self() {
     local source_dir
     source_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+    # `sal1e-walker add/update` run this script from its installed location;
+    # copying that directory onto itself fails. The wrapper is already there.
+    if [ "$source_dir" = "$INSTALL_DIR" ]; then
+        return 0
+    fi
     mkdir -p "$INSTALL_DIR" "$BIN_DIR"
     cp -a "$source_dir/." "$INSTALL_DIR/"
     ln -sf "$INSTALL_DIR/bin/sal1e-walker" "$BIN_DIR/sal1e-walker"
