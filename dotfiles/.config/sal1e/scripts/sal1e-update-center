@@ -204,6 +204,8 @@ def scan_flatpak():
 def find_repo():
     candidates = [DOTFILES_DIR] if DOTFILES_DIR else []
     candidates += [
+        os.path.join(HOME, "ss-dotfiles"),
+        os.path.join(HOME, "Documents", "ss-dotfiles"),
         os.path.join(HOME, "Documents", "dotfiles"),
         os.path.join(HOME, "dotfiles"),
         os.path.join(HOME, ".local", "share", "ss-dotfiles"),
