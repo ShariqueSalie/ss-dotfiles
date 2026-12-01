@@ -23,6 +23,7 @@ BAR_SETTING="$HOME/.config/sal1e/settings/statusbar"
 # name|config directory|command used to start it
 COMPONENTS=(
     "dock|$HOME/.local/share/sal1e-dock|sal1e-dock start"
+    "settings|$HOME/.local/share/sal1e-dotfiles-settings/quickshell|env PROFILE=com.sali3.dotfiles qs -n -p $HOME/.local/share/sal1e-dotfiles-settings/quickshell"
     "overview|$HOME/.local/share/quickshell-overview|qs -n -p $HOME/.local/share/quickshell-overview"
     "app switcher|$HOME/.local/share/hypr-app-switcher|qs -n -p $HOME/.local/share/hypr-app-switcher"
     "power menu|$HOME/.local/share/sal1e-powermenu|sal1e-powermenu start"
