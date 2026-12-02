@@ -103,3 +103,10 @@ input_path = '~/.config/matugen/templates/ohmyposh-colors.json'
 output_path = '~/.config/ohmyposh/colors.json'
 post_hook = "jq --slurpfile palette ~/.config/ohmyposh/colors.json '. + $palette[0]' ~/.config/ohmyposh/EDM115-newline.omp.json > /tmp/new_theme.json && mv /tmp/new_theme.json ~/.config/ohmyposh/EDM115-newline.omp.json"
 
+# Qt Widgets (menu) palette, so native QMenus such as the nm-applet and
+# blueman tray dropdowns opened by QsMenuAnchor use the same Material colours
+# as the shell. Applied by the qt6ct platform theme at startup, so Qt apps
+# need a restart.
+[templates.qt6ct]
+input_path = './templates/qt6ct-colors.conf'
+output_path = '~/.config/qt6ct/colors/sal1e.conf'
